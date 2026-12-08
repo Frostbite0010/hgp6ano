@@ -789,9 +789,14 @@ button.big:disabled{background:var(--line);color:var(--fg);box-shadow:none;opaci
 }
 .build.steps .tile.ok::before{background:var(--green)}
 .build.steps .tile.bad::before{background:var(--try)}
-/* In-App Spotlight Tour */
-.tour-dim{position:fixed;inset:0;background:rgba(10,18,26,.68);z-index:1000;backdrop-filter:blur(1.5px)}
-.tour-lit{position:relative!important;z-index:1002!important;box-shadow:0 0 0 4px var(--gold),0 12px 32px rgba(0,0,0,.4)!important;border-radius:20px;pointer-events:none}
+/* In-App Spotlight Tour (true cutout ring — no blur or stacking-context bugs) */
+body.tour-open{padding-bottom:300px}
+.tour-catch{position:fixed;inset:0;z-index:1000;background:transparent}
+.tour-ring{
+  position:fixed;z-index:1001;pointer-events:none;border-radius:24px;
+  border:3.5px solid var(--gold);
+  box-shadow:0 0 0 9999px rgba(10,18,26,.76),0 0 22px rgba(244,185,66,.32);
+}
 .tour-bub{
   position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);
   width:min(600px,calc(100vw - 24px));z-index:1003;
@@ -4504,44 +4509,69 @@ document.addEventListener('keydown',e=>{
   if(idx!==undefined){const b=app.querySelectorAll('.opt')[idx];if(b&&!b.disabled)b.click()}
 });
 
-/* Tutorial interativo em cima do ecrã inicial (Luso/Lusa aponta e explica cada parte) */
+/* Tutorial interativo em cima do ecrã inicial (Luso/Lusa apresenta-se, aponta e explica cada parte) */
 function showTutorial(){
   stopSpeak();
   if(!app.querySelector('.hero.explorer'))home();
   const existing=$('#tourroot');if(existing)existing.remove();
   const steps=[
-    {sel:'.hchips', t:'A tua barra de progresso', d:'Aqui em cima vês os teus dias seguidos, as tuas moedas, as medalhas e o botão para mudar entre modo claro e escuro!'},
-    {sel:'.factbar', t:'Curiosidade do dia', d:'Aqui descobres factos divertidos do manual de HGP. Toca no altifalante para ouvir ou em ↻ para ver outra curiosidade!'},
-    {sel:'.expduo', t:'Linha do Tempo e Mapa de Portugal', d:'Explora datas de 1706 a 2002 na Linha do Tempo e lugares no Mapa de Portugal! Cada um tem um mini-jogo de +3 moedas.'},
-    {sel:'.etabs', t:'Escolhe a época', d:'Usa estes botões para filtrar as unidades por época: Sécs. XVIII–XIX, Século XX ou Portugal Hoje.'},
-    {sel:'.jpath .sec.unit', t:'Toca numa unidade para jogar!', d:'Dentro de cada unidade tens cartões 3D de palavras-chave, resumos com imagens, leitura, escrita guiada e teste final — sempre sem temporizador e com dicas!'},
-    {sel:'.xgrid', t:'Os teus prémios!', d:`Usa as moedas que ganhares para vestir ${PG.a} ${PG.n} no Guarda-roupa, decorar o Quarto, abrir Cartas de Portugal e colecionar Medalhas!`}
+    {sel:'.hero.explorer', pad:10, t:`Olá! Eu sou ${PG.a} ${PG.n}! 🦊`, d:'Sou a tua raposa exploradora na Viagem por Portugal! Vou mostrar-te rapidamente onde está tudo e como jogar — sempre sem pressas e sem temporizador.'},
+    {sel:'.hchips', pad:10, t:'A tua barra de progresso', d:'Aqui em cima vês os teus dias seguidos, as tuas moedas, as medalhas e o botão para mudar entre modo claro e escuro!'},
+    {sel:'.factbar', pad:10, t:'Curiosidade do dia', d:'Aqui descobres factos divertidos do manual de HGP. Toca no altifalante para ouvir ou em ↻ para ver outra curiosidade!'},
+    {sel:'.expduo', pad:10, t:'Linha do Tempo e Mapa de Portugal', d:'Explora datas de 1706 a 2002 na Linha do Tempo e lugares no Mapa de Portugal! Cada um tem um mini-jogo de +3 moedas.'},
+    {sel:'.etabs', pad:10, t:'Escolhe a época', d:'Usa estes botões para filtrar as unidades por época: Sécs. XVIII–XIX, Século XX ou Portugal Hoje.'},
+    {sel:'.jpath .sec.unit', pad:10, padL:32, t:'Toca numa unidade para jogar!', d:'Dentro de cada unidade tens cartões 3D de palavras-chave, resumos com imagens, leitura, escrita guiada e teste final — sempre sem temporizador e com dicas!'},
+    {sel:'.xgrid', pad:10, t:'Os teus prémios!', d:`Usa as moedas que ganhares para vestir ${PG.a} ${PG.n} no Guarda-roupa, decorar o Quarto, abrir Cartas de Portugal e colecionar Medalhas!`}
   ].filter(s=>app.querySelector(s.sel));
   if(!steps.length)return;
-  let i=0,litEl=null;
+  let i=0,litEl=null,rafId=0;
+  document.body.classList.add('tour-open');
   const root=document.createElement('div');root.id='tourroot';
-  root.innerHTML=`<div class="tour-dim" id="tdim"></div><div class="tour-bub pop" id="tbub" role="dialog" aria-live="polite"></div>`;
+  root.innerHTML=`<div class="tour-catch" id="tcatch"></div><div class="tour-ring" id="tring"></div><div class="tour-bub pop" id="tbub" role="dialog" aria-live="polite"></div>`;
   document.body.appendChild(root);
+  const ring=$('#tring'),bub=$('#tbub');
+  const placeRing=()=>{
+    if(!litEl)return;
+    const st=steps[i],r=litEl.getBoundingClientRect();
+    const p=st.pad||10,pL=st.padL||p;
+    const left=Math.max(6,r.left-pL),top=r.top-p;
+    const width=Math.min(window.innerWidth-left-6,r.width+pL+p);
+    const height=r.height+p*2;
+    ring.style.left=left+'px';
+    ring.style.top=top+'px';
+    ring.style.width=width+'px';
+    ring.style.height=height+'px';
+  };
+  const syncDuringScroll=()=>{
+    cancelAnimationFrame(rafId);
+    const t0=performance.now();
+    const tick=()=>{
+      placeRing();
+      if(performance.now()-t0<550)rafId=requestAnimationFrame(tick);
+    };
+    rafId=requestAnimationFrame(tick);
+  };
   const cleanup=()=>{
     stopSpeak();
-    if(litEl)litEl.classList.remove('tour-lit');
-    root.remove();
+    cancelAnimationFrame(rafId);
+    window.removeEventListener('scroll',placeRing,true);
+    window.removeEventListener('resize',placeRing);
     document.removeEventListener('keydown',onKey);
+    document.body.classList.remove('tour-open');
+    root.remove();
     store.set('tutdone',true);
+    try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}
   };
   const onKey=e=>{if(e.key==='Escape')cleanup()};
+  window.addEventListener('scroll',placeRing,true);
+  window.addEventListener('resize',placeRing);
   document.addEventListener('keydown',onKey);
-  $('#tdim').onclick=cleanup;
+  $('#tcatch').onclick=cleanup;
   const show=()=>{
     stopSpeak();
-    if(litEl)litEl.classList.remove('tour-lit');
     const st=steps[i],last=i===steps.length-1;
     litEl=app.querySelector(st.sel);
-    if(litEl){
-      litEl.classList.add('tour-lit');
-      litEl.scrollIntoView({behavior:'smooth',block:'center'});
-    }
-    $('#tbub').innerHTML=`
+    bub.innerHTML=`
       <div class="tour-top">
         <span class="bonusbadge" style="background:var(--accent-soft);color:var(--accent)">👆 Passo ${i+1} de ${steps.length}</span>
         <button type="button" class="back" id="tskip" style="padding:4px 10px;font-size:.85rem">Saltar</button>
@@ -4558,9 +4588,19 @@ function showTutorial(){
         <button type="button" class="big" id="tnx" style="padding:10px 18px;font-size:.95rem">${last?'🚀 Vamos jogar!':'Seguinte →'}</button>
       </div>`;
     $('#tskip').onclick=cleanup;
-    $('#tsp').onclick=()=>speak(st.t+'. '+st.d);
+    $('#tsp').onclick=()=>speak(st.t.replace(/🦊/g,'')+'. '+st.d);
     const pv=$('#tpv');if(pv)pv.onclick=()=>{i--;show()};
     $('#tnx').onclick=()=>{if(!last){i++;show()}else{chime(true);cleanup()}};
+    if(litEl){
+      const r=litEl.getBoundingClientRect();
+      const bubH=bub.offsetHeight||210;
+      const availH=Math.max(180,window.innerHeight-bubH-32);
+      const padTop=Math.max(20,Math.min(84,(availH-r.height)/2));
+      const targetY=Math.max(0,r.top+window.scrollY-padTop);
+      placeRing();
+      try{window.scrollTo({top:targetY,behavior:'smooth'})}catch(e){window.scrollTo(0,targetY)}
+      syncDuringScroll();
+    }
   };
   show();
 }
