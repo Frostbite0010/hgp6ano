@@ -3051,10 +3051,42 @@ function setUnitOpen(id,open){
   store.set('lockedunits',LOCKED_BY_PARENTS);
 }
 
-/* Voz PT-PT (Web Speech API) */
+/* Voz PT-PT inteligente (prefere vozes Neurais/Naturais e respeita género Lusa/Luso) */
 let voices=[];
-function loadVoices(){try{voices=speechSynthesis.getVoices()}catch(e){}}
+let customVoice=store.get('voiceuri','');
+function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+const MALE_VOICE_RE=/\b(duarte|cristiano|joaquim|diogo|tiago|pedro|miguel|daniel|ricardo|ant[oó]nio|jmn|pmj|male|masculin|homem|man)\b/i;
+const FEM_VOICE_RE=/\b(raquel|fernanda|joana|catarina|in[eê]s|h[eé]lia|maria|sofia|francisca|luciana|jfb|sfs|afe|female|feminin|mulher|woman)\b/i;
+const HIQ_VOICE_RE=/(natural|neural|premium|enhanced|melhorad|online|wavenet|siri|google)/i;
+const LOQ_VOICE_RE=/(compact|espeak|eloquence|novelty|whisper)/i;
+function ptVoices(){
+  if(!voices.length)loadVoices();
+  return voices.filter(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith('pt'));
+}
+function pickBestVoice(wantMale){
+  const pt=ptVoices();
+  if(!pt.length)return {voice:null,matchedGender:false};
+  if(customVoice){
+    const chosen=pt.find(v=>v.voiceURI===customVoice||v.name===customVoice);
+    if(chosen)return {voice:chosen,matchedGender:true};
+  }
+  const score=v=>{
+    const lg=v.lang.replace('_','-').toLowerCase(),nm=v.name+' '+(v.voiceURI||'');
+    let s=lg==='pt-pt'?100:20;
+    if(HIQ_VOICE_RE.test(nm))s+=60;
+    if(LOQ_VOICE_RE.test(nm))s-=35;
+    const isM=MALE_VOICE_RE.test(nm),isF=FEM_VOICE_RE.test(nm);
+    if(wantMale){if(isM)s+=55;else if(isF)s-=25}
+    else{if(isF)s+=55;else if(isM)s-=25}
+    if(v.localService===false&&HIQ_VOICE_RE.test(nm))s+=10;
+    return s;
+  };
+  const best=pt.slice().sort((a,b)=>score(b)-score(a))[0];
+  const nm=best.name+' '+(best.voiceURI||'');
+  const matched=wantMale?MALE_VOICE_RE.test(nm):FEM_VOICE_RE.test(nm);
+  return {voice:best,matchedGender:matched};
+}
 let slowAudio=store.get('slowaudio',false);
 let alwaysPt=store.get('alwayspt',false);
 let autoRead=store.get('autoread',false);
@@ -3063,15 +3095,16 @@ function stopSpeak(){if(storyPlayStop){storyPlayStop();storyPlayStop=null}try{sp
 const cleanSay=t=>String(t||'').replace(/<[^>]+>/g,' ').replace(/___/g,' ... ').replace(/\s+/g,' ').trim();
 function speak(text,lang='pt-PT',onEnd=null){
   const clean=cleanSay(text);if(!clean){if(onEnd)onEnd();return}
-  if(window.AndroidTTS){try{AndroidTTS.speak(clean,lang)}catch(e){}if(onEnd)setTimeout(onEnd,Math.max(900,clean.length*70));return}
+  if(window.AndroidTTS){try{AndroidTTS.speak(clean,lang)}catch(e){}if(onEnd)setTimeout(onEnd,Math.max(900,clean.length*75));return}
   try{
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(clean);
-    u.lang=lang;
-    u.rate=slowAudio?0.72:0.95;
-    const v=voices.find(v=>v.lang.replace('_','-').toLowerCase()==='pt-pt')
-      ||voices.find(v=>v.lang.replace('_','-').toLowerCase().startsWith('pt'));
-    if(v)u.voice=v;
+    const wantMale=pipBoy===true;
+    const {voice,matchedGender}=pickBestVoice(wantMale);
+    u.rate=slowAudio?0.66:0.84;
+    if(voice){u.voice=voice;u.lang=voice.lang||lang}
+    else{u.lang=lang}
+    if(!customVoice&&!matchedGender){u.pitch=wantMale?0.86:1.06}
     if(onEnd){let done=false;const fin=()=>{if(!done){done=true;onEnd()}};u.onend=fin;u.onerror=fin}
     speechSynthesis.speak(u);
   }catch(e){if(onEnd)onEnd()}
@@ -3278,6 +3311,14 @@ function home(){
       <label class="toggle"><input type="checkbox" id="ard" ${autoRead?'checked':''}> Ler perguntas automaticamente</label>
       <label class="toggle"><input type="checkbox" id="apt" ${alwaysPt?'checked':''}> Dicas sempre abertas</label>
       <label class="toggle"><input type="checkbox" id="afx" ${extraFx?'checked':''}> ✨ Animações e efeitos 3D</label>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px">
+        <label for="vsel" class="sub" style="margin:0;font-weight:600">🎙️ Voz:</label>
+        <select id="vsel" style="flex:1;min-width:170px;max-width:100%;padding:7px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:.9rem">
+          <option value="">Automática (${pipBoy?'Luso · masculina':'Lusa · feminina'})</option>
+          ${ptVoices().map(v=>`<option value="${esc(v.voiceURI||v.name)}" ${(v.voiceURI||v.name)===customVoice?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}
+        </select>
+        <button type="button" class="helpbtn" id="vtest" style="padding:6px 12px;font-size:.86rem">🔊 Testar</button>
+      </div>
       <button type="button" class="helpbtn" id="retut" style="align-self:flex-start;margin-top:4px">🧭 Ver tutorial inicial</button>
     </div>
   </details>
@@ -3300,6 +3341,8 @@ function home(){
   $('#ard').onchange=e=>{autoRead=e.target.checked;store.set('autoread',autoRead)};
   $('#apt').onchange=e=>{alwaysPt=e.target.checked;store.set('alwayspt',alwaysPt)};
   $('#afx').onchange=e=>{applyFx(e.target.checked)};
+  $('#vsel').onchange=e=>{customVoice=e.target.value;store.set('voiceuri',customVoice)};
+  $('#vtest').onclick=()=>speak(`Olá! Eu sou ${PG.a} ${PG.n}. Vamos viajar por Portugal!`);
   $('#retut').onclick=()=>showTutorial(true);
   $('#par').onclick=parentGate;
   const pc=$('#pipch');if(pc)pc.onclick=startChallenges;
