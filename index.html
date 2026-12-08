@@ -789,6 +789,10 @@ button.big:disabled{background:var(--line);color:var(--fg);box-shadow:none;opaci
 }
 .build.steps .tile.ok::before{background:var(--green)}
 .build.steps .tile.bad::before{background:var(--try)}
+/* Lesson Illustrations */
+.lpic{margin:0;border-radius:18px;overflow:hidden;border:2px solid var(--line);background:var(--card);box-shadow:0 6px 16px rgba(20,54,86,.12)}
+.lpic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.lpic figcaption{padding:8px 12px;font-size:.82rem;color:var(--muted);text-align:center;line-height:1.35}
 /* Bonus Question styling */
 .bonuscard{border:3px solid var(--gold);background:linear-gradient(180deg,var(--yellow-soft) 0%,var(--card) 26%)}
 .bonusbadge{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#2b1e00;font-family:var(--display);font-weight:800;font-size:.86rem;padding:4px 12px;border-radius:999px;letter-spacing:.02em}
@@ -1800,6 +1804,7 @@ const LESSONS = {
 'u1|brasil':{
   steps:[
     {t:'Porque virou Portugal para o Brasil?',
+     pic:'img/u1_brasil.jpg', cap:'Engenho de açúcar e procura de ouro no Brasil (séc. XVIII)',
      what:'Com a crise do comércio no Oriente (Rota do Cabo), o <b>Brasil</b> tornou-se a maior fonte de riqueza do Império Português.',
      rows:[
        ['Açúcar','o produto mais lucrativo no séc. XVII (feito nos engenhos)'],
@@ -1821,6 +1826,7 @@ const LESSONS = {
 'u1|djoaov':{
   steps:[
     {t:'Monarquia Absoluta (D. João V)',
+     pic:'img/u1_djoaov.jpg', cap:'Palácio-Convento de Mafra, azulejos e coches barrocos',
      what:'<b>D. João V (1706–1750)</b> governou sem nunca reunir as Cortes e concentrou todos os poderes.',
      rows:[
        ['Poder legislativo','fazer as leis — tudo no Rei'],
@@ -1842,6 +1848,7 @@ const LESSONS = {
 'u1|pombal':{
   steps:[
     {t:'O Terramoto de 1755',
+     pic:'img/u1_pombal.jpg', cap:'Baixa Pombalina: ruas largas e estrutura de madeira "gaiola"',
      what:'A <b>1 de novembro de 1755</b>, Lisboa sofreu um sismo, um tsunami e incêndios durante 6 dias.',
      rows:[
        ['Baixa Pombalina','ruas largas, retilíneas e perpendiculares, com esgotos'],
@@ -1863,6 +1870,7 @@ const LESSONS = {
 'u2|invasoes':{
   steps:[
     {t:'Revolução Francesa e Bloqueio Continental',
+     pic:'img/u2_invasoes.jpg', cap:'Linhas de Torres Vedras e partida da família real para o Brasil',
      what:'Em <b>1789</b>, a Revolução Francesa defendeu <b>Liberdade, Igualdade e Fraternidade</b>.',
      rows:[
        ['1806 · Bloqueio Continental','Napoleão proibiu a Europa de comerciar com a Inglaterra'],
@@ -1883,6 +1891,7 @@ const LESSONS = {
 'u2|rev1820':{
   steps:[
     {t:'A Revolução Liberal de 1820',
+     pic:'img/u2_rev1820.jpg', cap:'Revolução Liberal no Porto (1820) e 1.ª Constituição (1822)',
      what:'Em <b>24 de agosto de 1820</b> começou no <b>Porto</b> a Revolução Liberal, preparada pelo <b>Sinédrio</b> (1818).',
      rows:[
        ['Constituição de 1822','1.ª Constituição portuguesa — Monarquia Liberal'],
@@ -1896,6 +1905,7 @@ const LESSONS = {
 'u3|fontismo':{
   steps:[
     {t:'Regeneração e Fontismo (2.ª metade do séc. XIX)',
+     pic:'img/u3_fontismo.jpg', cap:'Caminhos de ferro, pontes de ferro e novos correios no Fontismo',
      what:'Com paz política, Portugal modernizou a agricultura, as fábricas, os transportes e as comunicações.',
      rows:[
        ['Agricultura','baldios, fim do morgadio, adubos químicos e máquinas'],
@@ -1910,6 +1920,7 @@ const LESSONS = {
 'u4|implantacao':{
   steps:[
     {t:'Da Monarquia à 1.ª República',
+     pic:'img/u4_republica.jpg', cap:'Implantação da República a 5 de outubro de 1910 em Lisboa',
      what:'A crise económica, o <b>Ultimato inglês (1890)</b> e o <b>Regicídio (1908)</b> enfraqueceram a monarquia.',
      rows:[
        ['1886','Mapa cor-de-rosa (unir Angola e Moçambique)'],
@@ -1924,6 +1935,7 @@ const LESSONS = {
 'u5|salazar':{
   steps:[
     {t:'Como nasceu o Estado Novo?',
+     pic:'img/u5_ditadura.jpg', cap:'A escola do livro único e a censura durante o Estado Novo',
      what:'Depois do golpe militar de 1926, <b>Salazar</b> subiu rapidamente no poder.',
      rows:[
        ['1928','Ministro das Finanças — equilibrou as contas públicas'],
@@ -1937,6 +1949,7 @@ const LESSONS = {
 'u6|abril25':{
   steps:[
     {t:'A Revolução de 25 de Abril de 1974',
+     pic:'img/u6_abril25.jpg', cap:'25 de Abril de 1974: cravos vermelhos e o regresso da liberdade',
      what:'O <b>MFA</b> (Movimento das Forças Armadas) derrubou a ditadura de forma pacífica.',
      rows:[
        ['Senhas na rádio','E depois do Adeus (22h45) e Grândola Vila Morena (0h20)'],
@@ -1951,6 +1964,7 @@ const LESSONS = {
 'u7|populacao':{
   steps:[
     {t:'Indicadores da População',
+     pic:'img/u7_populacao.jpg', cap:'Povoamento rural no interior e cidades no litoral de Portugal',
      what:'Conhecemos a população pelos <b>censos</b> (de 10 em 10 anos, INE) e estudamos como varia:',
      rows:[
        ['Crescimento natural','Natalidade − Mortalidade'],
@@ -1964,6 +1978,7 @@ const LESSONS = {
 'u8|setores':{
   steps:[
     {t:'Os Três Setores de Atividade',
+     pic:'img/u8_setores.jpg', cap:'Setor primário (cortiça/pesca), secundário (energia) e terciário (turismo)',
      what:'A população ativa trabalha em três grandes setores económicos:',
      rows:[
        ['Primário (3%)','recursos naturais: agricultura, silvicultura (cortiça), pesca'],
@@ -3043,7 +3058,8 @@ function lessonStep(st,s,L){
     <div class="opts">${c.o.map((o,k)=>`<button class="opt lopt" data-k="${k}">${o}</button>`).join('')}</div><div id="lfb"></div></div>`}
   const rows=st.rows?`<div class="lrows">${st.rows.map(([e,p])=>`<div class="lrow">
     <span class="tx"><span class="en">${e}</span><span class="pt">${p}</span></span><button class="lsay" data-say="${esc(plain(e+'. '+p))}" aria-label="Ouvir">${SPK}</button></div>`).join('')}</div>`:'';
-  return `<div class="lstep"><h3>${st.t}</h3>${st.what?`<div class="lwhat">${st.what}</div>`:''}${rows}
+  const img=st.pic?`<figure class="lpic"><img src="${st.pic}" alt="${esc(st.cap||st.t)}" loading="lazy">${st.cap?`<figcaption>${esc(st.cap)}</figcaption>`:''}</figure>`:'';
+  return `<div class="lstep"><h3>${st.t}</h3>${img}${st.what?`<div class="lwhat">${st.what}</div>`:''}${rows}
     ${st.trick?`<div class="lbox ltrick">${pip('happy',40)}<div><b class="bt">Truque ${PG.da} ${PG.n}</b><div>${st.trick}</div></div></div>`:''}
     ${st.warn?`<div class="lbox lwarn"><span class="lwi">!</span><div><b class="bt">Cuidado!</b><div>${st.warn}</div></div></div>`:''}</div>`;
 }

@@ -1,5 +1,5 @@
 // Offline cache. Change VERSION whenever index.html changes so tablets pick up the update.
-const VERSION = 'hgp6-v7';
+const VERSION = 'hgp6-v8';
 const FILES = [
   './',
   './index.html',
@@ -7,7 +7,18 @@ const FILES = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './img/u1_brasil.jpg',
+  './img/u1_djoaov.jpg',
+  './img/u1_pombal.jpg',
+  './img/u2_invasoes.jpg',
+  './img/u2_rev1820.jpg',
+  './img/u3_fontismo.jpg',
+  './img/u4_republica.jpg',
+  './img/u5_ditadura.jpg',
+  './img/u6_abril25.jpg',
+  './img/u7_populacao.jpg',
+  './img/u8_setores.jpg'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)));
