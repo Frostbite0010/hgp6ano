@@ -778,6 +778,9 @@ button.big:disabled{background:var(--line);color:var(--fg);box-shadow:none;opaci
 .mpin{cursor:pointer}
 .mpin circle{transition:r .15s,fill .15s}
 .mpin:hover circle{fill:var(--terracotta)}
+/* Bonus Question styling */
+.bonuscard{border:3px solid var(--gold);background:linear-gradient(180deg,var(--yellow-soft) 0%,var(--card) 26%)}
+.bonusbadge{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#2b1e00;font-family:var(--display);font-weight:800;font-size:.86rem;padding:4px 12px;border-radius:999px;letter-spacing:.02em}
 </style>
 
 </head>
@@ -2306,6 +2309,179 @@ function mapQuizGame(back=home){
 }
 
 
+/* Perguntas Bónus (Desafio Extra +5 moedas) — aparecem só quando o aluno está numa boa série! */
+const BONUS_QS = {
+  'u1|brasil': {
+    q:'Porque é que a crise do açúcar no final do século XVII acabou por levar à descoberta do ouro no Brasil?',
+    pt:'Liga a concorrência dos holandeses às expedições dos bandeirantes.',
+    o:['Porque, com menos lucros no açúcar devido à concorrência holandesa, os bandeirantes avançaram para o interior à procura de novas riquezas','Porque os holandeses ofereceram minas de ouro a Portugal','Porque o açúcar deixou de crescer no Brasil'],
+    a:0,
+    ex:'A concorrência holandesa baixou o preço do açúcar, o que impulsionou os <b>bandeirantes</b> a explorar o interior e descobrir <b>ouro</b>!'
+  },
+  'u1|djoaov': {
+    q:'Qual é a principal diferença entre a Monarquia Absoluta de D. João V e a República Democrática de hoje?',
+    pt:'Pensa em quem tem os poderes e em quem escolhe os governantes.',
+    o:['Na monarquia absoluta todos os poderes estavam no rei; na democracia há separação de poderes, Constituição e voto','Na monarquia absoluta havia eleições todos os anos','Na democracia não existem tribunais'],
+    a:0,
+    ex:'Na monarquia absoluta o poder era hereditário e concentrado no rei; hoje há <b>separação de poderes</b>, <b>Constituição</b> e <b>voto</b>.'
+  },
+  'u1|pombal': {
+    q:'Porque podemos dizer que o Marquês de Pombal modernizou Portugal muito além da reconstrução de Lisboa?',
+    pt:'Lembra-te da economia, da sociedade e do ensino.',
+    o:['Porque criou manufaturas e companhias de comércio, promoveu a burguesia, reformou a Universidade de Coimbra e iniciou o fim da escravatura no reino','Porque construiu a primeira linha de comboio e instalou telefones','Porque instaurou a República e o Euro'],
+    a:0,
+    ex:'Pombal modernizou <b>4 áreas</b>: urbanismo (Baixa), <b>economia</b>, <b>sociedade</b> e <b>ensino</b>!'
+  },
+  'u2|invasoes': {
+    q:'Como é que o Bloqueio Continental de Napoleão (1806) acabou por deixar os ingleses a governar Portugal?',
+    pt:'Pensa na sequência: recusa → invasões → ajuda militar.',
+    o:['Portugal recusou o Bloqueio, foi invadido pelos franceses, a família real fugiu para o Brasil e o general inglês Beresford assumiu o controlo','Napoleão nomeou o general Beresford rei de Portugal','Os ingleses invadiram Portugal sem autorização'],
+    a:0,
+    ex:'Com a família real no Brasil e a ajuda inglesa contra os franceses, o general <b>Beresford</b> passou a controlar o país.'
+  },
+  'u2|rev1820': {
+    q:'A Constituição de 1822 trouxe o direito de voto, mas porque ainda não era uma democracia como a de hoje?',
+    pt:'Quem podia votar em 1822?',
+    o:['Porque só podiam votar homens maiores de 25 anos (ou casados >20) que soubessem ler e escrever — as mulheres e muitos homens ficavam de fora','Porque só o rei podia votar','Porque ninguém podia eleger deputados'],
+    a:0,
+    ex:'Em 1822 o voto era <b>limitado</b>; hoje o sufrágio é <b>universal</b> (todos os cidadãos maiores de 18 anos).'
+  },
+  'u2|guerracivil': {
+    q:'Porque se enfrentaram os irmãos D. Pedro e D. Miguel na guerra civil de 1832–1834?',
+    pt:'Um defendia a Constituição e os direitos de D. Maria; o outro queria o absolutismo.',
+    o:['D. Miguel quebrou a promessa de governar com a Constituição e aclamou-se rei absoluto, enquanto D. Pedro lutou pelos liberais e pela filha D. Maria','Discutiram sobre qual seria a capital do Brasil','Queriam ambos apoiar Napoleão Bonaparte'],
+    a:0,
+    ex:'<b>D. Miguel</b> impôs o absolutismo em 1828; <b>D. Pedro</b> liderou os liberais até à vitória na <b>Convenção de Évora-Monte (1834)</b>.'
+  },
+  'u3|fontismo': {
+    q:'O Fontismo teve um lado positivo e um lado negativo. Qual foi esse contraste?',
+    pt:'Pensa nas vantagens dos comboios/estradas vs. o dinheiro gasto.',
+    o:['Tornou os transportes mais rápidos e desenvolveu o comércio, mas as obras caras aumentaram os impostos e a dívida externa','Construiu comboios grátis, mas proibiu os jornais','Diminuiu os impostos, mas destruiu todas as estradas'],
+    a:0,
+    ex:'O Fontismo modernizou o país, mas os <b>empréstimos no estrangeiro</b> e impostos criaram uma <b>crise financeira</b>.'
+  },
+  'u3|soc19': {
+    q:'Porque é que a mecanização da agricultura e o aumento da população no séc. XIX provocaram êxodo rural e emigração?',
+    pt:'Mais gente no campo + máquinas a fazer o trabalho = ...',
+    o:['Porque sobrou mão de obra e aumentou o desemprego nos campos, levando muitos camponeses às fábricas das cidades ou ao Brasil','Porque as cidades obrigaram todos os agricultores a sair','Porque acabou o milho e a batata em Portugal'],
+    a:0,
+    ex:'Com mais população e máquinas no campo, o <b>desemprego rural</b> impulsionou o <b>êxodo rural</b> e a <b>emigração</b>.'
+  },
+  'u3|direitos19': {
+    q:'Porque foi Portugal considerado pioneiro na Europa nas décadas de 1850 e 1860 no campo dos direitos humanos?',
+    pt:'Lembra-te das leis de 1852, 1867 e 1869.',
+    o:['Porque foi dos primeiros países a abolir a pena de morte (1852 e 1867) e acabou com a escravatura em todos os seus territórios (1869)','Porque criou a União Europeia em 1869','Porque deu voto às mulheres em 1852'],
+    a:0,
+    ex:'A abolição da <b>pena de morte (1852/1867)</b> e o <b>fim da escravatura (1869)</b> foram marcos históricos de direitos humanos!'
+  },
+  'u4|implantacao': {
+    q:'Como é que o Mapa cor-de-rosa e o Ultimato inglês (1890) ajudaram a crescer o Partido Republicano?',
+    pt:'Como reagiram os portugueses quando D. Carlos cedeu à Inglaterra?',
+    o:['A cedência do rei à ameaça inglesa foi vista como humilhação, fazendo muitos portugueses perder a confiança na monarquia e apoiar a República','A Inglaterra obrigou Portugal a criar a República','O rei D. Carlos fundou o Partido Republicano'],
+    a:0,
+    ex:'A cedência ao <b>Ultimato inglês</b> gerou revolta nacional e deu força aos defensores da <b>República</b>.'
+  },
+  'u4|const1911': {
+    q:'Porque era o Congresso da República o órgão mais poderoso na Constituição de 1911?',
+    pt:'Além de fazer as leis, o que podia fazer ao Presidente?',
+    o:['Porque exercia o poder legislativo e tinha o poder de eleger e destituir o Presidente da República','Porque comandava o exército inglês','Porque proibia os tribunais de funcionar'],
+    a:0,
+    ex:'O <b>Congresso</b> fazia as leis e elegia/destituía o Presidente — por isso tinha mais peso político.'
+  },
+  'u4|queda1rep': {
+    q:'Que combinação de problemas explica a queda da 1.ª República no golpe militar de 28 de maio de 1926?',
+    pt:'Junta a política (45 Governos) com a economia e a guerra.',
+    o:['A grande instabilidade política (45 Governos em 16 anos) somada à crise económica e social agravada pela 1.ª Guerra Mundial','A entrada de Portugal na União Europeia','O excesso de riqueza vinda do ouro do Brasil'],
+    a:0,
+    ex:'<b>Instabilidade política + crise agravada pela 1.ª Guerra Mundial</b> abriram caminho ao golpe do general <b>Gomes da Costa</b>.'
+  },
+  'u5|salazar': {
+    q:'A Constituição de 1933 falava em eleições e numa Assembleia Nacional. Então porque dizemos que o Estado Novo era uma ditadura?',
+    pt:'Havia partidos livres ou verdadeira separação de poderes?',
+    o:['Porque só era permitido um partido (União Nacional), as eleições não eram livres, havia censura e os poderes estavam concentrados em Salazar','Porque não existia Constituição nenhuma','Porque o rei D. Manuel II voltou ao poder'],
+    a:0,
+    ex:'Sem <b>eleições livres</b>, sem oposição legal e com <b>poder concentrado em Salazar</b>, o Estado Novo era uma ditadura.'
+  },
+  'u5|ideais': {
+    q:'Qual era o objetivo comum da censura, do livro único e da Mocidade Portuguesa durante o Estado Novo?',
+    pt:'Todos serviam para controlar o pensamento da população.',
+    o:['Controlar a informação e moldar jovens e adultos na obediência aos valores do regime (Deus, Pátria e Família), impedindo críticas','Incentivar os estudantes a fazer greves e protestos','Ensinar várias línguas estrangeiras gratuitamente'],
+    a:0,
+    ex:'Propaganda, <b>livro único</b>, <b>Mocidade Portuguesa</b> e <b>censura</b> serviam para controlar a sociedade e silenciar a oposição.'
+  },
+  'u5|oposicao': {
+    q:'Porque continuou Portugal na Guerra Colonial nos anos 60 quando outros países europeus já davam independência às colónias?',
+    pt:'Como chamava Salazar às colónias desde 1951?',
+    o:['Porque o Estado Novo considerava as colónias "províncias ultramarinas" inseparáveis de Portugal e recusou negociar a independência','Porque a ONU pediu a Portugal para fazer guerra','Porque Angola e Moçambique não queriam ser independentes'],
+    a:0,
+    ex:'Ao chamar-lhes <b>"províncias ultramarinas"</b>, o regime recusou a descolonização, mantendo a guerra de 1961 a 1974.'
+  },
+  'u6|abril25': {
+    q:'Como é que o programa dos "3 Ds" do MFA respondeu diretamente aos maiores problemas deixados pelo Estado Novo?',
+    pt:'Liga ditadura → guerra colonial → atraso económico.',
+    o:['Democratizar (acabar com a ditadura), Descolonizar (terminar a guerra colonial) e Desenvolver (combater a crise económica)','Construir 3 pontes em Lisboa, Porto e Faro','Criar 3 moedas diferentes em Portugal'],
+    a:0,
+    ex:'Os <b>3 Ds</b> atacavam os 3 grandes problemas de 1974: falta de liberdade, guerra colonial e atraso económico!'
+  },
+  'u6|poderes76': {
+    q:'Se um jardim ou uma rua da tua freguesia precisa de arranjo, que nível de poder é o mais próximo para resolver o problema?',
+    pt:'Poder Central, Poder Regional ou Poder Local?',
+    o:['O Poder Local (Junta de Freguesia e Câmara Municipal), porque gere os assuntos mais próximos dos cidadãos','A Assembleia da República em Lisboa','A Organização das Nações Unidas (ONU)'],
+    a:0,
+    ex:'O <b>Poder Local</b> (Juntas de Freguesia e Câmaras Municipais) trata do bem-estar diário das populações.'
+  },
+  'u6|mundo': {
+    q:'Qual destas associações entre organização internacional e objetivo está TOTALMENTE certa?',
+    pt:'Verifica cada par com atenção: UE, ONU, CPLP, NATO.',
+    o:['ONU → paz e direitos humanos; CPLP → cooperação e língua portuguesa; NATO → defesa militar','NATO → língua portuguesa; CPLP → defesa militar','UE → apenas países de África'],
+    a:0,
+    ex:'<b>ONU</b> (paz/direitos), <b>CPLP</b> (língua portuguesa), <b>NATO</b> (defesa militar) e <b>UE</b> (união política/económica europeia).'
+  },
+  'u7|populacao': {
+    q:'Porque está Portugal entre os países mais envelhecidos do mundo, mesmo tendo um saldo migratório positivo?',
+    pt:'Junta natalidade, esperança de vida e emigração de jovens.',
+    o:['Porque nascem muito poucos bebés, vivemos mais anos (maior esperança de vida) e muitos jovens qualificados emigram','Porque a mortalidade infantil subiu muito desde 1960','Porque não existem hospitais em Portugal'],
+    a:0,
+    ex:'<b>Baixa natalidade + maior esperança de vida + emigração jovem</b> explicam o forte envelhecimento.'
+  },
+  'u7|povoamento': {
+    q:'Porque é que a litoralização faz crescer as cidades do litoral enquanto o interior perde população?',
+    pt:'Compara áreas atrativas com áreas repulsivas.',
+    o:['Porque o litoral oferece mais emprego, melhores transportes, clima ameno e mais serviços (área atrativa), atraindo quem sai do interior','Porque é proibido construir casas no interior','Porque no interior não há estradas nenhumas'],
+    a:0,
+    ex:'O <b>litoral</b> concentra emprego, transportes e serviços (área atrativa), intensificando a <b>litoralização</b>.'
+  },
+  'u7|problemas': {
+    q:'Porque dizemos que os espaços rurais e urbanos são "complementares e interdependentes"?',
+    pt:'O que dá o campo à cidade e o que dá a cidade ao campo?',
+    o:['Porque o campo fornece alimentos e natureza à cidade, enquanto a cidade fornece produtos industriais e serviços especializados ao campo','Porque ambos têm exatamente o mesmo número de habitantes','Porque nenhum dos dois precisa do outro'],
+    a:0,
+    ex:'Campo e cidade <b>completam-se</b> e <b>dependem um do outro</b> no dia a dia!'
+  },
+  'u8|setores': {
+    q:'Porque diminuiu tanto a percentagem de trabalhadores no setor primário (de 17,5% em 1991 para 3% em 2023) enquanto o terciário subiu para 72%?',
+    pt:'Pensa nas máquinas agrícolas, no êxodo rural e na maior escolarização.',
+    o:['A mecanização agrícola reduziu a necessidade de mão de obra no campo e a maior escolarização aumentou a procura de empregos nos serviços','Os portugueses deixaram de comer produtos agrícolas','As fábricas passaram todas para o setor primário'],
+    a:0,
+    ex:'<b>Máquinas no campo + êxodo rural + maior escolarização</b> levaram à <b>terciarização</b> da economia portuguesa.'
+  },
+  'u8|turismo': {
+    q:'Qual destas listas junta corretamente um exemplo de património NATURAL, um CULTURAL MATERIAL e um CULTURAL IMATERIAL?',
+    pt:'Natureza + monumento físico + tradição/música.',
+    o:['Peneda-Gerês (natural), Torre de Belém (cultural material) e Fado (cultural imaterial)','Fado (natural), Peneda-Gerês (material) e Torre de Belém (imaterial)','Torre de Belém (natural), Cante Alentejano (material) e Gerês (imaterial)'],
+    a:0,
+    ex:'<b>Peneda-Gerês</b> (natural), <b>Torre de Belém</b> (material) e <b>Fado</b> (imaterial/UNESCO)!'
+  },
+  'u8|global': {
+    q:'O que significa dizer que os transportes modernos e as telecomunicações reduziram a "distância-tempo" e criaram uma "aldeia global"?',
+    pt:'Os quilómetros mudaram, ou foi o tempo para lá chegar e comunicar?',
+    o:['A distância em quilómetros é igual, mas demoramos muito menos tempo a viajar e comunicamos instantaneamente com qualquer parte do mundo','Os continentes aproximaram-se fisicamente no oceano','Toda a gente no planeta vive numa única aldeia'],
+    a:0,
+    ex:'Viajamos mais depressa e comunicamos em segundos — o mundo ficou mais próximo numa verdadeira <b>"aldeia global"</b>!'
+  }
+};
+
+
 /* HGP 6.º Ano — Motor Principal (PT-PT, Offline-First, Acessível) */
 const UNITS = [...UNITS_1_4, ...UNITS_5_8];
 
@@ -2484,7 +2660,7 @@ function nextToast(){
 
 function logSession(entry){history.push(entry);if(history.length>400)history=history.slice(-400);store.set('quizhistory',history);if(entry.kind==='write')binc('writetotal');markPractice();setTimeout(checkBadges,700)}
 
-let S={unit:null,sec:null,list:[],i:0,tries:0,done:false,firsts:0,missed:[],marks:[],isRetry:false,log:[],given:[],mode:'unit',mastered:0};
+let S={unit:null,sec:null,list:[],i:0,tries:0,done:false,firsts:0,streak:0,bestStreak:0,bonusDone:false,bonusCoins:0,missed:[],marks:[],isRetry:false,log:[],given:[],mode:'unit',mastered:0};
 let CH=store.get('challenges',null)||{};const QINDEX={};
 const chCount=()=>Object.keys(CH||{}).filter(k=>QINDEX[k]).length;
 function chUpdate(q,first){if(!q._k)return null;const c=CH[q._k];let st=null;
@@ -2828,7 +3004,7 @@ function startChallenges(){
 }
 
 function quizStart(){
-  S.i=0;S.firsts=0;S.mastered=0;S.missed=[];S.log=[];S.marks=S.list.map(()=>'');
+  S.i=0;S.firsts=0;S.streak=0;S.bestStreak=0;S.bonusDone=false;S.bonusCoins=0;S.mastered=0;S.missed=[];S.log=[];S.marks=S.list.map(()=>'');
   S.list=S.list.map(q=>{let tiles=null;if(q.type==='order'){do{tiles=shuffle(q.a)}while(tiles.join()===q.a.join()&&q.a.length>1)}
     return {...q,tiles,order:q.o?shuffle(q.o.map((_,k)=>k)):null}});
   question();
@@ -2906,7 +3082,7 @@ function question(){
 function finish(q,ok,extraNote=''){
   S.done=true;
   const first=ok&&S.tries===0;
-  if(first){S.firsts++;S.marks[S.i]='ok'}else{S.marks[S.i]='meh';S.missed.push(q)}
+  if(first){S.firsts++;S.streak=(S.streak||0)+1;S.bestStreak=Math.max(S.bestStreak||0,S.streak);S.marks[S.i]='ok'}else{S.streak=0;S.marks[S.i]='meh';S.missed.push(q)}
   S.log.push({q:qLabel(q),sec:q.from?q.from.en:'',right:rightAnswer(q),given:S.given.slice(),first,ok});
   const chs=chUpdate(q,first);
   const chMsg=S.mode!=='pip'?'':chs==='mastered'?'<span class="tag good">Desafio dominado!</span>':chs==='half'?'<span>Acerta mais uma vez e este desafio fica dominado!</span>':'<span>Este desafio vai voltar. Tu consegues!</span>';
@@ -2981,7 +3157,84 @@ function ordered(bld){
     $('#fb').innerHTML=tryAgain(tip+' Toca nos cartões colocados para os tirar.')}
 }
 
-function next(){S.i++;if(S.i<S.list.length)question();else result()}
+function next(){
+  S.i++;
+  if(S.i<S.list.length)return question();
+  const bq=S.mode==='unit'&&!S.isRetry&&!S.bonusDone&&S.unit&&S.sec?BONUS_QS[S.unit.id+'|'+S.sec.id]:null;
+  const goodStreak=(S.bestStreak>=3)||(S.list.length>0&&S.firsts/S.list.length>=0.75);
+  if(bq&&goodStreak)return bonusPrompt(bq);
+  result();
+}
+
+function bonusPrompt(bq){
+  stopSpeak();
+  app.innerHTML=`
+  <div class="card result bonuscard pop">
+    <span class="bonusbadge">🔥 BOA SÉRIE · DESAFIO EXTRA</span>
+    ${pip('happy',106)}
+    <h2>Pergunta Bónus desbloqueada!</h2>
+    <p>Estás numa ótima série! Queres tentar uma pergunta mais difícil para ganhar <b>+5 moedas extra</b>?</p>
+    <p class="sub">Sem pressão: mesmo que erres, não perdes nenhuma estrela.</p>
+    <div class="row" style="width:100%">
+      <button class="big" id="bgo">⭐ Aceitar Desafio (+5 moedas)</button>
+      <button class="big alt" id="bskip">Ir para o resultado</button>
+    </div>
+  </div>`;
+  fanfare(2);
+  $('#bgo').onclick=()=>bonusQuestion(bq);
+  $('#bskip').onclick=()=>{S.bonusDone=true;result()};
+  top0();
+}
+
+function bonusQuestion(bq){
+  stopSpeak();
+  const order=shuffle(bq.o.map((_,k)=>k));
+  let tries=0,done=false;
+  app.innerHTML=`
+  <div class="top"><button class="back" id="bk">← Saltar bónus</button><span class="bonusbadge">⭐ PERGUNTA BÓNUS · +5 MOEDAS</span></div>
+  <div class="card bonuscard pop">
+    <p class="sub">${S.unit.title} · ${S.sec.en}</p>
+    <div class="qrow"><p class="q">${bq.q}</p><div class="spbar">${speedBtnHtml()}<button class="say" id="sp" aria-label="Ouvir a pergunta">${SPK}</button></div></div>
+    <div class="help"><div class="helprow"><button class="helpbtn${alwaysPt?' on':''}" id="hp">Ajuda / Dica</button></div>
+      <div class="helptx" id="hpt" ${alwaysPt?'':'hidden'}><span>${bq.pt}</span><button class="helpbtn" id="hps" aria-label="Ouvir a dica">${SPK}</button></div></div>
+    <div class="opts">${order.map((k,n)=>`<div class="optrow"><button class="opt" data-k="${k}"><span class="k">${String.fromCharCode(65+n)}</span><span>${bq.o[k]}</span></button><button type="button" class="osay" data-os="${esc(bq.o[k])}" aria-label="Ouvir opção ${String.fromCharCode(65+n)}">${SPK}</button></div>`).join('')}</div>
+    <div id="fb"></div>
+  </div>`;
+  $('#bk').onclick=()=>{stopSpeak();S.bonusDone=true;result()};
+  bindSpeedBtn();
+  $('#sp').onclick=()=>speak(bq.q);
+  if(autoRead)setTimeout(()=>speak(bq.q),350);
+  $('#hp').onclick=()=>{const h=$('#hpt');h.hidden=!h.hidden;$('#hp').classList.toggle('on',!h.hidden)};
+  $('#hps').onclick=()=>speak(bq.pt,'pt-PT');
+  app.querySelectorAll('.osay').forEach(b=>b.onclick=e=>{e.stopPropagation();speak(b.dataset.os)});
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(done)return;
+    const k=+b.dataset.k;
+    if(k===bq.a){
+      done=true;S.bonusDone=true;b.classList.add('right');chime(true);confetti();
+      app.querySelectorAll('.opt').forEach(o=>o.disabled=true);
+      const earned=tries===0?5:2;
+      S.bonusCoins=earned;addCoins(earned);
+      $('#fb').innerHTML=`<div class="fb good pop">${pip('happy',56)}<div><strong>Desafio Bónus vencido! (+${earned} moedas)</strong><span>${bq.ex}</span></div></div>
+      <div class="stickynext"><button class="big" id="nx">Ver resultado →</button></div>`;
+      $('#nx').onclick=result;
+      $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+    }else{
+      tries++;b.classList.add('wrong');b.disabled=true;chime(false);
+      if(tries>=2){
+        done=true;S.bonusDone=true;
+        app.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.k===bq.a)o.classList.add('right')});
+        $('#fb').innerHTML=`<div class="fb again pop">${pip('think',56)}<div><strong>Boa tentativa! Não perdeste nenhuma estrela.</strong><span>${bq.ex}</span></div></div>
+        <div class="stickynext"><button class="big" id="nx">Ver resultado →</button></div>`;
+        $('#nx').onclick=result;
+        $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+      }else{
+        $('#fb').innerHTML=tryAgain('Dica: '+bq.pt);
+      }
+    }
+  });
+  top0();
+}
 
 let retryDays=store.get('retrydays',{});
 function result(){
@@ -3007,7 +3260,7 @@ function result(){
     <div class="rsum">
       <p class="rscore">${missed.length?`Acertaste <b>${S.firsts} de ${n}</b> à primeira.`:'Acertaste <b>tudo</b> à primeira!'}</p>
       ${retryWin?`<p class="rtip">Excelente persistência! Não desististe e conseguiste!</p>`:missed.length?`<p class="rtip">${missed.length===1?'Treina a que custou mais.':'Treina as que custaram mais.'}<br>Assim aprendes de vez!</p>`:''}
-      ${bonus?`<span class="coinpill">${coinSvg(22)}<b>+${bonus}</b> moedas</span>`:''}
+      ${bonus||S.bonusCoins?`<span class="coinpill">${coinSvg(22)}<b>+${bonus+(S.bonusCoins||0)}</b> moedas${S.bonusCoins?' (inclui bónus!)':''}</span>`:''}
     </div>
     ${rewardHtml(retryWin?2:st,gkey,retryWin)}
     ${spendHtml()}
