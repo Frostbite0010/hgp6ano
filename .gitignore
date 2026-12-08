@@ -1,0 +1,5 @@
+# Do not commit textbook photos to the public GitHub Pages repo
+book/
+*.bak
+.DS_Store
+Thumbs.db
