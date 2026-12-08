@@ -792,6 +792,7 @@ button.big:disabled{background:var(--line);color:var(--fg);box-shadow:none;opaci
 /* Lesson Illustrations */
 .lpic{margin:0;border-radius:18px;overflow:hidden;border:2px solid var(--line);background:var(--card);box-shadow:0 6px 16px rgba(20,54,86,.12)}
 .lpic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.ldiag svg{display:block;width:100%;height:auto}
 .lpic figcaption{padding:8px 12px;font-size:.82rem;color:var(--muted);text-align:center;line-height:1.35}
 /* Bonus Question styling */
 .bonuscard{border:3px solid var(--gold);background:linear-gradient(180deg,var(--yellow-soft) 0%,var(--card) 26%)}
@@ -1147,7 +1148,7 @@ const UNITS_1_4 = [
       {type:'type',q:'O documento onde estão escritas as leis fundamentais de um país é a <span class="gap"></span>.',pt:'A primeira em Portugal foi em 1822 (12 letras).',a:['Constituição'],ex:'A <b>Constituição</b> define o regime, os poderes e os direitos dos cidadãos.'}
      ]},
     {id:'guerracivil', ic:'3', en:'Independência do Brasil e Guerra Civil', pt:'D. Pedro contra D. Miguel (1832–1834)',
-     intro:{say:'Em mil oitocentos e vinte e dois, D. Pedro declarou a independência do Brasil. Mais tarde, liberais e absolutistas lutaram numa guerra civil.',
+     intro:{diag:'guerracivil', cap:'Liberais (D. Pedro) vs. Absolutistas (D. Miguel) — 1832–1834', say:'Em mil oitocentos e vinte e dois, D. Pedro declarou a independência do Brasil. Mais tarde, liberais e absolutistas lutaram numa guerra civil.',
       html:`<p>Depois da morte de <b>D. João VI (1826)</b>, Portugal dividiu-se em dois campos.</p>
       ${words([
         ['7 set 1822','D. Pedro proclama a independência do Brasil'],
@@ -1234,7 +1235,7 @@ const UNITS_1_4 = [
       {type:'type',q:'A política de modernização dos transportes de Fontes Pereira de Melo chama-se <span class="gap"></span>.',pt:'Começa por "F" (8 letras).',a:['Fontismo'],ex:'O <b>Fontismo</b> construiu caminhos de ferro, estradas, pontes, túneis, faróis e portos.'}
      ]},
     {id:'soc19', ic:'2', en:'População, Migrações e Sociedade', pt:'Êxodo rural, burguesia e operariado',
-     intro:{say:'Na segunda metade do século dezanove a população cresceu, muitos camponeses mudaram-se para as cidades ou emigraram, a burguesia ganhou poder e nasceu o operariado.',
+     intro:{diag:'soc19', cap:'Crescimento populacional, migrações e mudanças sociais no séc. XIX', say:'Na segunda metade do século dezanove a população cresceu, muitos camponeses mudaram-se para as cidades ou emigraram, a burguesia ganhou poder e nasceu o operariado.',
       html:`<p>A sociedade portuguesa transformou-se profundamente no século XIX.</p>
       ${words([
         ['Menos mortalidade','melhor alimentação, medicina (vacinas) e higiene (sabão)'],
@@ -1253,7 +1254,7 @@ const UNITS_1_4 = [
       {q:'A que recorreram os operários para exigir melhores salários e condições de trabalho?',pt:'Criaram associações operárias e pararam de trabalhar.',o:['À greve','À Inquisição','Aos bandeirantes'],a:0,ex:'Os operários fundaram associações operárias e recorreram à <b>greve</b>.'}
      ]},
     {id:'direitos19', ic:'3', en:'A defesa dos direitos humanos', pt:'Fim da pena de morte e da escravatura',
-     intro:{say:'Os Governos liberais aprovaram leis muito avançadas para a época: o fim da pena de morte e o fim da escravatura em todos os territórios portugueses.',
+     intro:{diag:'direitos19', cap:'Marcos dos direitos humanos em Portugal (1852, 1867 e 1869)', say:'Os Governos liberais aprovaram leis muito avançadas para a época: o fim da pena de morte e o fim da escravatura em todos os territórios portugueses.',
       html:`<p>Portugal foi pioneiro na Europa na defesa dos <b>direitos humanos</b>!</p>
       ${words([
         ['1852','Fim da pena de morte para crimes políticos'],
@@ -1333,7 +1334,7 @@ const UNITS_1_4 = [
       {type:'order',q:'Ordena estes acontecimentos até à República.',pt:'Começa em 1890 e acaba em 1910.',a:['Ultimato inglês (1890)','Revolta no Porto (1891)','Regicídio (1908)','Implantação da República (1910)'],ex:'<b>1890 Ultimato → 1891 Porto → 1908 Regicídio → 1910 República</b>.'}
      ]},
     {id:'const1911', ic:'2', en:'Constituição de 1911 e Medidas', pt:'Direitos, trabalho, ensino e separação Igreja-Estado',
-     intro:{say:'A Constituição de mil novecentos e onze deu o poder legislativo ao Congresso e a Primeira República tomou importantes medidas sociais, laborais e educativas.',
+     intro:{diag:'const1911', cap:'As grandes reformas sociais, laborais e educativas da 1.ª República', say:'A Constituição de mil novecentos e onze deu o poder legislativo ao Congresso e a Primeira República tomou importantes medidas sociais, laborais e educativas.',
       html:`<p>Em <b>1911</b> foi aprovada a 1.ª Constituição republicana e eleito <b>Manuel de Arriaga</b>.</p>
       ${words([
         ['Congresso','fazia as leis e elegia o Presidente'],
@@ -1351,7 +1352,7 @@ const UNITS_1_4 = [
       {q:'Que medidas educativas tomou a 1.ª República para combater o analfabetismo?',pt:'Mais escolas e universidades.',o:['Ensino primário obrigatório e gratuito e fundação das Universidades de Lisboa e do Porto','Fechar as escolas primárias','Ensinar apenas aos nobres'],a:0,ex:'Tornou o <b>ensino primário obrigatório e gratuito</b> e fundou as <b>Universidades de Lisboa e do Porto</b>.'}
      ]},
     {id:'queda1rep', ic:'3', en:'A queda da 1.ª República', pt:'Instabilidade, 1.ª Guerra Mundial e 28 de Maio de 1926',
-     intro:{say:'A instabilidade política e a crise económica agravada pela Primeira Guerra Mundial levaram ao golpe militar de vinte e oito de maio de mil novecentos e vinte e seis.',
+     intro:{diag:'queda1rep', cap:'Da instabilidade política ao golpe militar de 28 de maio de 1926', say:'A instabilidade política e a crise económica agravada pela Primeira Guerra Mundial levaram ao golpe militar de vinte e oito de maio de mil novecentos e vinte e seis.',
       html:`<p>Em apenas <b>16 anos (1910–1926)</b>, a 1.ª República teve <b>45 Governos</b> e <b>8 Presidentes</b>!</p>
       ${words([
         ['Instabilidade política','45 Governos (duração média: 4 meses)'],
@@ -1433,7 +1434,7 @@ const UNITS_5_8 = [
       {type:'type',q:'Um regime político sem liberdade nem eleições livres chama-se <span class="gap"></span>.',pt:'Começa por "d" (8 letras).',a:['ditadura'],ex:'O Estado Novo foi uma <b>ditadura</b> que durou até 1974.'}
      ]},
     {id:'ideais', ic:'2', en:'Ideais, Propaganda e Repressão', pt:'Deus, Pátria, Família, censura, PIDE e a escola',
-     intro:{say:'O Estado Novo defendia Deus, Pátria e Família, usava a propaganda e o livro único, e reprimia as liberdades com a censura e a PIDE.',
+     intro:{pic:'img/u5_ditadura.jpg', cap:'A escola do livro único e a censura durante o Estado Novo', say:'O Estado Novo defendia Deus, Pátria e Família, usava a propaganda e o livro único, e reprimia as liberdades com a censura e a PIDE.',
       html:`<p>O Estado Novo controlava a escola, os meios de comunicação e a vida das pessoas.</p>
       ${words([
         ['Trilogia','Deus, Pátria e Família'],
@@ -1451,7 +1452,7 @@ const UNITS_5_8 = [
       {q:'Como eram as turmas nas escolas primárias do Estado Novo?',pt:'Rapazes e raparigas estudavam separados.',o:['Não havia turmas mistas e usava-se livro único','Havia computadores em todas as mesas','Os alunos escolhiam os livros'],a:0,ex:'Rapazes e raparigas estudavam separados, com <b>livro único</b> e castigos físicos.'}
      ]},
     {id:'oposicao', ic:'3', en:'Oposição e Guerra Colonial', pt:'Humberto Delgado, resistência e guerra em África (1961–1974)',
-     intro:{say:'Muitos portugueses lutaram contra a ditadura, como o general Humberto Delgado. Em mil novecentos e sessenta e um começou a guerra colonial em África.',
+     intro:{diag:'oposicao', cap:'A resistência à ditadura e a Guerra Colonial em África (1961–1974)', say:'Muitos portugueses lutaram contra a ditadura, como o general Humberto Delgado. Em mil novecentos e sessenta e um começou a guerra colonial em África.',
       html:`<p>Mesmo com repressão, houve sempre <b>oposição</b> ao Estado Novo.</p>
       ${words([
         ['Oposição','PCP, MUD, artistas (Zeca Afonso) e estudantes'],
@@ -1533,7 +1534,7 @@ const UNITS_5_8 = [
       {type:'order',q:'Ordena os acontecimentos do 25 de Abril.',pt:'Da noite de 24 de abril até 1975.',a:['"E depois do Adeus" na rádio','"Grândola Vila Morena" na rádio','Rendição no Quartel do Carmo','Primeiras eleições livres (1975)'],ex:'<b>1.ª senha → 2.ª senha → Quartel do Carmo → Eleições livres (1975)</b>.'}
      ]},
     {id:'poderes76', ic:'2', en:'Constituição de 1976 e os Poderes', pt:'Poder Central, Regional e Local',
-     intro:{say:'A Constituição de mil novecentos e setenta e seis garantiu os direitos democráticos e dividiu o poder em Central, Regional e Local.',
+     intro:{diag:'poderes76', cap:'Poder Central, Poder Regional e Poder Local na democracia portuguesa', say:'A Constituição de mil novecentos e setenta e seis garantiu os direitos democráticos e dividiu o poder em Central, Regional e Local.',
       html:`<p>A <b>Constituição de 1976</b> organiza a democracia portuguesa.</p>
       ${words([
         ['Presidente da República','Poder moderador (5 anos)'],
@@ -1551,7 +1552,7 @@ const UNITS_5_8 = [
       {q:'Qual é o órgão executivo que gere o concelho (estradas, lixo, água)?',pt:'Faz parte do Poder Local.',o:['A Câmara Municipal','O Congresso','A ONU'],a:0,ex:'A <b>Câmara Municipal</b> é o órgão executivo do município/concelho.'}
      ]},
     {id:'mundo', ic:'3', en:'Descolonização e Portugal no Mundo', pt:'Independências, UE, ONU, PALOP, CPLP e NATO',
-     intro:{say:'Portugal realizou a descolonização, aderiu à União Europeia em mil novecentos e oitenta e seis e participa na ONU, na CPLP e na NATO.',
+     intro:{diag:'mundo', cap:'Organizações internacionais em que Portugal participa', say:'Portugal realizou a descolonização, aderiu à União Europeia em mil novecentos e oitenta e seis e participa na ONU, na CPLP e na NATO.',
       html:`<p>Depois do 25 de Abril, Portugal abriu-se ao mundo!</p>
       ${words([
         ['1974–1975','Independência: Guiné-Bissau, Moçambique, Cabo Verde, S. Tomé, Angola'],
@@ -1635,7 +1636,7 @@ const UNITS_5_8 = [
       {type:'type',q:'O levantamento estatístico feito à população de 10 em 10 anos chama-se <span class="gap"></span>.',pt:'Começa por "c" (6 letras).',a:['censos'],ex:'Os <b>censos</b> recolhem dados sobre toda a população.'}
      ]},
     {id:'povoamento', ic:'2', en:'Distribuição e Povoamento', pt:'Litoral vs. interior, povoamento rural e urbano',
-     intro:{say:'A população concentra-se sobretudo no litoral, nas áreas metropolitanas de Lisboa e do Porto. O povoamento pode ser rural ou urbano.',
+     intro:{pic:'img/u7_populacao.jpg', cap:'Contraste entre povoamento rural no interior e cidades do litoral', say:'A população concentra-se sobretudo no litoral, nas áreas metropolitanas de Lisboa e do Porto. O povoamento pode ser rural ou urbano.',
       html:`<p>A população distribui-se de forma <b>desigual</b> pelo território.</p>
       ${words([
         ['Áreas atrativas','litoral (Lisboa e Porto): emprego, transportes, serviços'],
@@ -1653,7 +1654,7 @@ const UNITS_5_8 = [
       {q:'O que aconteceu à percentagem de população urbana em Portugal entre 1960 e 2023?',pt:'Passou de 35% para 68%.',o:['Aumentou muito (quase duplicou)','Diminuiu para metade','Não mudou nada'],a:0,ex:'A taxa de urbanização subiu de <b>35% para 68%</b>.'}
      ]},
     {id:'problemas', ic:'3', en:'Relação Campo–Cidade e Problemas', pt:'Complementaridade, desafios rurais e urbanos',
-     intro:{say:'O campo e a cidade dependem um do outro. Ambos têm problemas diferentes que precisam de soluções.',
+     intro:{diag:'campocidade', cap:'Complementaridade, desafios e soluções no campo e na cidade', say:'O campo e a cidade dependem um do outro. Ambos têm problemas diferentes que precisam de soluções.',
       html:`<p>Os espaços rurais e urbanos têm relações de <b>complementaridade e interdependência</b>.</p>
       ${words([
         ['Campo dá à cidade','alimentos, natureza e tranquilidade'],
@@ -1733,7 +1734,7 @@ const UNITS_5_8 = [
       {q:'O que acontece na balança comercial portuguesa (comércio externo)?',pt:'Compara importações e exportações.',o:['Portugal importa mais do que exporta (saldo negativo)','Portugal não faz comércio com a UE','Portugal só vende e nunca compra'],a:0,ex:'Portugal tem tradicionalmente <b>saldo negativo</b> porque importa mais do que exporta.'}
      ]},
     {id:'turismo', ic:'2', en:'Lazer, Turismo e Património', pt:'Tipos de turismo, áreas protegidas e UNESCO',
-     intro:{say:'O turismo é muito importante para Portugal. Devemos proteger tanto o património natural como o património cultural, material e imaterial.',
+     intro:{diag:'patrimonio', cap:'Património Natural, Cultural Material e Cultural Imaterial', say:'O turismo é muito importante para Portugal. Devemos proteger tanto o património natural como o património cultural, material e imaterial.',
       html:`<p>O <b>turismo</b> pertence ao setor terciário e valoriza o nosso <b>património</b>.</p>
       ${words([
         ['Tipos de turismo','cultural, religioso, balnear, termal, negócios, natureza'],
@@ -1750,7 +1751,7 @@ const UNITS_5_8 = [
       {type:'type',q:'A herança natural e cultural dos nossos antepassados chama-se <span class="gap"></span>.',pt:'Começa por "p" (10 letras).',a:['património'],ex:'Devemos preservar o <b>património</b> natural e cultural.'}
      ]},
     {id:'global', ic:'3', en:'Transportes, Telecomunicações e Aldeia Global', pt:'Modos de transporte, acessibilidade e internet',
-     intro:{say:'Os transportes e as telecomunicações reduziram a distância-tempo e a distância-custo, transformando o mundo numa aldeia global.',
+     intro:{diag:'global', cap:'Modos de transporte, telecomunicações e a Aldeia Global', say:'Os transportes e as telecomunicações reduziram a distância-tempo e a distância-custo, transformando o mundo numa aldeia global.',
       html:`<p>O mundo está cada vez mais perto de nós!</p>
       ${words([
         ['Modos terrestres','rodoviários (estradas) e ferroviários (comboios)'],
@@ -1813,6 +1814,7 @@ const LESSONS = {
      ],
      trick:'Lembra-te da ordem: <b>Rota do Cabo</b> (crise) → <b>Açúcar</b> → <b>Ouro</b>!'},
     {t:'Migrações no século XVIII',
+     diag:'migracoes', cap:'Movimentos migratórios livres e forçados para o Brasil',
      what:'Houve movimentos migratórios <b>livres</b> e <b>forçados</b> para o Brasil.',
      rows:[
        ['Livres','colonos portugueses/estrangeiros (corrida ao ouro) e missionários'],
@@ -1835,6 +1837,7 @@ const LESSONS = {
      ],
      trick:'<b>Absoluta</b> = o rei manda em tudo e diz que o poder vem de Deus!'},
     {t:'Barroco, Sociedade e Inquisição',
+     pic:'img/u1_sociedade.jpg', cap:'Sociedade de ordens: clero e nobreza (privilegiados) vs. povo',
      what:'Com o ouro do Brasil construiu-se Mafra, o Aqueduto das Águas Livres e a Biblioteca Joanina.',
      rows:[
        ['Barroco português','exuberância, azulejo e talha dourada'],
@@ -1857,6 +1860,7 @@ const LESSONS = {
      ],
      trick:'Pensa na palavra <b>gaiola</b>: segura o prédio como um esqueleto de madeira!'},
     {t:'As reformas do Marquês de Pombal',
+     pic:'img/u1_reformas.jpg', cap:'Manufaturas (Louça do Rato), Alto Douro e Universidade de Coimbra',
      what:'Para modernizar Portugal e reforçar o poder do rei, Pombal fez reformas em 3 áreas:',
      rows:[
        ['Economia','companhias de comércio (Alto Douro) e manufaturas'],
@@ -1879,6 +1883,7 @@ const LESSONS = {
      ],
      trick:'Sem Bloqueio → <b>3 invasões francesas</b> (Junot, Soult e Massena)!'},
     {t:'A expulsão dos franceses',
+     diag:'invasoes3', cap:'As três invasões francesas (1807–1811) e a vitória luso-inglesa',
      what:'O exército luso-inglês e a resistência popular derrotaram os invasores.',
      rows:[
        ['Batalhas famosas','Roliça, Vimeiro (1808) e Buçaco (1810)'],
@@ -2607,6 +2612,287 @@ const BONUS_QS = {
 };
 
 
+/* Diagramas visuais educativos (SVG) para todas as páginas de explicação e segundos passos */
+const EDU_DIAGRAMS = {
+  migracoes:`<svg viewBox="0 0 420 190" role="img" aria-label="Movimentos migratórios para o Brasil no século XVIII">
+    <rect width="420" height="190" rx="16" fill="var(--accent-soft)" opacity=".45"/>
+    <rect x="14" y="18" width="128" height="62" rx="12" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="78" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent)">🇵🇹 Europa</text>
+    <text x="78" y="62" text-anchor="middle" font-size="11" fill="var(--muted)">Colonos e Missionários</text>
+    <rect x="14" y="106" width="128" height="62" rx="12" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
+    <text x="78" y="130" text-anchor="middle" font-size="13" font-weight="800" fill="var(--terracotta)">🌍 África</text>
+    <text x="78" y="150" text-anchor="middle" font-size="11" fill="var(--muted)">Escravizados (forçado)</text>
+    <path d="M146 49 L212 88 M146 137 L212 102" stroke="var(--gold)" stroke-width="4" stroke-linecap="round"/>
+    <rect x="216" y="42" width="190" height="106" rx="14" fill="var(--card)" stroke="var(--green)" stroke-width="2.5"/>
+    <text x="311" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="var(--green)">🇧🇷 Brasil (séc. XVIII)</text>
+    <text x="311" y="92" text-anchor="middle" font-size="11.5" fill="var(--fg)">Engenhos de açúcar e minas</text>
+    <text x="311" y="114" text-anchor="middle" font-size="11.5" fill="var(--fg)">Trocas culturais e mestiçagem:</text>
+    <text x="311" y="134" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--terracotta)">Capoeira · Muqueca · Candomblé</text>
+  </svg>`,
+  ordens:`<svg viewBox="0 0 420 190" role="img" aria-label="Pirâmide da sociedade de ordens no século XVIII">
+    <rect width="420" height="190" rx="16" fill="var(--yellow-soft)" opacity=".45"/>
+    <polygon points="210,14 140,66 280,66" fill="#1f4e79"/>
+    <text x="210" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">👑 Clero</text>
+    <polygon points="134,72 286,72 322,120 98,120" fill="#c85a32"/>
+    <text x="210" y="101" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">🏰 Nobreza (Privilegiados · 0 impostos)</text>
+    <polygon points="92,126 328,126 368,176 52,176" fill="#1d8a52"/>
+    <text x="210" y="156" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">🌾 Povo e Burguesia (Pagavam impostos)</text>
+  </svg>`,
+  reformas:`<svg viewBox="0 0 420 185" role="img" aria-label="Reformas do Marquês de Pombal">
+    <rect width="420" height="185" rx="16" fill="var(--accent-soft)" opacity=".45"/>
+    <text x="210" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="var(--accent)">Os 3 Pilares das Reformas de Pombal</text>
+    <g transform="translate(14 44)">
+      <rect width="124" height="124" rx="14" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
+      <text x="62" y="34" text-anchor="middle" font-size="22">🏭</text>
+      <text x="62" y="58" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--terracotta)">Economia</text>
+      <text x="62" y="80" text-anchor="middle" font-size="10.5" fill="var(--fg)">Companhias</text>
+      <text x="62" y="96" text-anchor="middle" font-size="10.5" fill="var(--fg)">(Alto Douro)</text>
+      <text x="62" y="112" text-anchor="middle" font-size="10.5" fill="var(--fg)">e Manufaturas</text>
+    </g>
+    <g transform="translate(148 44)">
+      <rect width="124" height="124" rx="14" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="62" y="34" text-anchor="middle" font-size="22">⚖️</text>
+      <text x="62" y="58" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent)">Sociedade</text>
+      <text x="62" y="80" text-anchor="middle" font-size="10.5" fill="var(--fg)">Promove Burguesia</text>
+      <text x="62" y="96" text-anchor="middle" font-size="10.5" fill="var(--fg)">Expulsa Jesuítas</text>
+      <text x="62" y="112" text-anchor="middle" font-size="10.5" fill="var(--fg)">Fim escravatura*</text>
+    </g>
+    <g transform="translate(282 44)">
+      <rect width="124" height="124" rx="14" fill="var(--card)" stroke="var(--green)" stroke-width="2"/>
+      <text x="62" y="34" text-anchor="middle" font-size="22">🎓</text>
+      <text x="62" y="58" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--green)">Ensino</text>
+      <text x="62" y="80" text-anchor="middle" font-size="10.5" fill="var(--fg)">Escolas menores</text>
+      <text x="62" y="96" text-anchor="middle" font-size="10.5" fill="var(--fg)">Aula do Comércio</text>
+      <text x="62" y="112" text-anchor="middle" font-size="10.5" fill="var(--fg)">Univ. Coimbra</text>
+    </g>
+  </svg>`,
+  invasoes3:`<svg viewBox="0 0 420 175" role="img" aria-label="As três invasões francesas">
+    <rect width="420" height="175" rx="16" fill="var(--terracotta-soft)" opacity=".5"/>
+    <text x="210" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="var(--terracotta)">As 3 Invasões Francesas (1807–1811)</text>
+    <g transform="translate(14 44)">
+      <rect width="124" height="114" rx="14" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="62" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent)">1.ª (1807–08)</text>
+      <text x="62" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--fg)">General Junot</text>
+      <text x="62" y="72" text-anchor="middle" font-size="10.5" fill="var(--muted)">Derrotado em</text>
+      <text x="62" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--green)">Roliça e Vimeiro</text>
+    </g>
+    <g transform="translate(148 44)">
+      <rect width="124" height="114" rx="14" fill="var(--card)" stroke="var(--gold)" stroke-width="2"/>
+      <text x="62" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="var(--try)">2.ª (1809)</text>
+      <text x="62" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--fg)">Marechal Soult</text>
+      <text x="62" y="72" text-anchor="middle" font-size="10.5" fill="var(--muted)">Entrada pelo Norte</text>
+      <text x="62" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--green)">Resistência popular</text>
+    </g>
+    <g transform="translate(282 44)">
+      <rect width="124" height="114" rx="14" fill="var(--card)" stroke="var(--green)" stroke-width="2"/>
+      <text x="62" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="var(--green)">3.ª (1810–11)</text>
+      <text x="62" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--fg)">Marechal Massena</text>
+      <text x="62" y="72" text-anchor="middle" font-size="10.5" fill="var(--muted)">Travado no Buçaco</text>
+      <text x="62" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--green)">e Torres Vedras</text>
+    </g>
+  </svg>`,
+  guerracivil:`<svg viewBox="0 0 420 180" role="img" aria-label="Guerra Civil entre Liberais e Absolutistas">
+    <rect width="420" height="180" rx="16" fill="var(--accent-soft)" opacity=".45"/>
+    <rect x="16" y="20" width="166" height="94" rx="14" fill="var(--card)" stroke="var(--green)" stroke-width="2.5"/>
+    <text x="99" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="var(--green)">⚔️ Liberais (D. Pedro)</text>
+    <text x="99" y="70" text-anchor="middle" font-size="11" fill="var(--fg)">Constituição e Liberdade</text>
+    <text x="99" y="92" text-anchor="middle" font-size="10.5" fill="var(--muted)">Burguesia · Praia da Memória</text>
+    <text x="210" y="74" text-anchor="middle" font-size="16" font-weight="800" fill="var(--terracotta)">VS</text>
+    <rect x="238" y="20" width="166" height="94" rx="14" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2.5"/>
+    <text x="321" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="var(--terracotta)">👑 Absolutistas (D. Miguel)</text>
+    <text x="321" y="70" text-anchor="middle" font-size="11" fill="var(--fg)">Rei com poder absoluto</text>
+    <text x="321" y="92" text-anchor="middle" font-size="10.5" fill="var(--muted)">Nobreza e Clero</text>
+    <rect x="52" y="130" width="316" height="36" rx="18" fill="var(--green)"/>
+    <text x="210" y="153" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">✓ 1834 · Convenção de Évora-Monte: Vitória Liberal!</text>
+  </svg>`,
+  soc19:`<svg viewBox="0 0 420 180" role="img" aria-label="Mudanças na população e sociedade no século XIX">
+    <rect width="420" height="180" rx="16" fill="var(--yellow-soft)" opacity=".45"/>
+    <rect x="16" y="18" width="388" height="44" rx="12" fill="var(--card)" stroke="var(--green)" stroke-width="2"/>
+    <text x="210" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="var(--green)">🥗 Alimentação + 💉 Medicina + 🧼 Higiene = ↑ População!</text>
+    <rect x="16" y="76" width="186" height="88" rx="14" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="109" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent)">🧳 Migrações</text>
+    <text x="109" y="124" text-anchor="middle" font-size="11" fill="var(--fg)">Êxodo rural → Lisboa/Porto</text>
+    <text x="109" y="144" text-anchor="middle" font-size="11" fill="var(--fg)">Emigração → Brasil</text>
+    <rect x="218" y="76" width="186" height="88" rx="14" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
+    <text x="311" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--terracotta)">🏭 Nova Sociedade</text>
+    <text x="311" y="124" text-anchor="middle" font-size="11" fill="var(--fg)">↑ Burguesia ganha poder</text>
+    <text x="311" y="144" text-anchor="middle" font-size="11" fill="var(--fg)">Nasce o Operariado → Greves</text>
+  </svg>`,
+  direitos19:`<svg viewBox="0 0 420 160" role="img" aria-label="Conquistas dos direitos humanos no século XIX">
+    <rect width="420" height="160" rx="16" fill="var(--green-soft)" opacity=".55"/>
+    <text x="210" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="var(--green)">⚖️ Portugal Pioneiro nos Direitos Humanos</text>
+    <line x1="60" y1="82" x2="360" y2="82" stroke="var(--green)" stroke-width="4"/>
+    <circle cx="78" cy="82" r="24" fill="var(--accent)"/><text x="78" y="87" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">1852</text>
+    <text x="78" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--fg)">Fim pena de morte</text>
+    <text x="78" y="140" text-anchor="middle" font-size="10" fill="var(--muted)">(crimes políticos)</text>
+    <circle cx="210" cy="82" r="24" fill="var(--terracotta)"/><text x="210" y="87" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">1867</text>
+    <text x="210" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--fg)">Fim pena de morte</text>
+    <text x="210" y="140" text-anchor="middle" font-size="10" fill="var(--muted)">(crimes civis)</text>
+    <circle cx="342" cy="82" r="24" fill="var(--green)"/><text x="342" y="87" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">1869</text>
+    <text x="342" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--fg)">Fim da escravatura</text>
+    <text x="342" y="140" text-anchor="middle" font-size="10" fill="var(--muted)">(todo o Império)</text>
+  </svg>`,
+  const1911:`<svg viewBox="0 0 420 175" role="img" aria-label="Medidas da 1.ª República e Constituição de 1911">
+    <rect width="420" height="175" rx="16" fill="var(--accent-soft)" opacity=".45"/>
+    <text x="210" y="26" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--accent)">📜 Constituição de 1911 · 1.ª República</text>
+    <g transform="translate(14 42)">
+      <rect width="124" height="116" rx="14" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="62" y="30" text-anchor="middle" font-size="20">🏛️</text>
+      <text x="62" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent)">Sociais</text>
+      <text x="62" y="76" text-anchor="middle" font-size="10.5" fill="var(--fg)">Separação</text>
+      <text x="62" y="92" text-anchor="middle" font-size="10.5" fill="var(--fg)">Igreja–Estado</text>
+      <text x="62" y="108" text-anchor="middle" font-size="10.5" fill="var(--fg)">Registo civil</text>
+    </g>
+    <g transform="translate(148 42)">
+      <rect width="124" height="116" rx="14" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
+      <text x="62" y="30" text-anchor="middle" font-size="20">⏰</text>
+      <text x="62" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="var(--terracotta)">Laborais</text>
+      <text x="62" y="76" text-anchor="middle" font-size="10.5" fill="var(--fg)">8 horas / dia</text>
+      <text x="62" y="92" text-anchor="middle" font-size="10.5" fill="var(--fg)">Descanso semanal</text>
+      <text x="62" y="108" text-anchor="middle" font-size="10.5" fill="var(--fg)">Direito à greve</text>
+    </g>
+    <g transform="translate(282 42)">
+      <rect width="124" height="116" rx="14" fill="var(--card)" stroke="var(--green)" stroke-width="2"/>
+      <text x="62" y="30" text-anchor="middle" font-size="20">📚</text>
+      <text x="62" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="var(--green)">Educativas</text>
+      <text x="62" y="76" text-anchor="middle" font-size="10.5" fill="var(--fg)">Ensino primário</text>
+      <text x="62" y="92" text-anchor="middle" font-size="10.5" fill="var(--fg)">gratuito e obrig.</text>
+      <text x="62" y="108" text-anchor="middle" font-size="10.5" fill="var(--fg)">Univ. Lisboa/Porto</text>
+    </g>
+  </svg>`,
+  queda1rep:`<svg viewBox="0 0 420 165" role="img" aria-label="Causas da queda da 1.ª República">
+    <rect width="420" height="165" rx="16" fill="var(--terracotta-soft)" opacity=".5"/>
+    <rect x="16" y="18" width="184" height="72" rx="12" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
+    <text x="108" y="44" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--terracotta)">⚠️ Instabilidade Política</text>
+    <text x="108" y="68" text-anchor="middle" font-size="11" fill="var(--fg)">45 Governos em 16 anos!</text>
+    <rect x="220" y="18" width="184" height="72" rx="12" fill="var(--card)" stroke="var(--gold)" stroke-width="2"/>
+    <text x="312" y="44" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--try)">📉 Crise e 1.ª Guerra</text>
+    <text x="312" y="68" text-anchor="middle" font-size="11" fill="var(--fg)">1914–1918 · Preços altos</text>
+    <rect x="40" y="108" width="340" height="40" rx="20" fill="var(--accent)"/>
+    <text x="210" y="133" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">→ 28 de Maio de 1926: Golpe Militar (Gomes da Costa)</text>
+  </svg>`,
+  oposicao:`<svg viewBox="0 0 420 170" role="img" aria-label="Oposição ao Estado Novo e Guerra Colonial">
+    <rect width="420" height="170" rx="16" fill="var(--accent-soft)" opacity=".45"/>
+    <rect x="16" y="18" width="186" height="134" rx="14" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="109" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent)">✊ Oposição</text>
+    <text x="109" y="68" text-anchor="middle" font-size="11" fill="var(--fg)">PCP, MUD e estudantes</text>
+    <text x="109" y="90" text-anchor="middle" font-size="11" fill="var(--fg)">Artistas (Zeca Afonso)</text>
+    <text x="109" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="var(--terracotta)">1958: Humberto Delgado</text>
+    <text x="109" y="134" text-anchor="middle" font-size="10" fill="var(--muted)">(eleições fraudulentas)</text>
+    <rect x="218" y="18" width="186" height="134" rx="14" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
+    <text x="311" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="var(--terracotta)">🌍 Guerra Colonial</text>
+    <text x="311" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--fg)">1961 · Angola</text>
+    <text x="311" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="var(--fg)">1963 · Guiné-Bissau</text>
+    <text x="311" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="var(--fg)">1964 · Moçambique</text>
+    <text x="311" y="134" text-anchor="middle" font-size="10" fill="var(--muted)">1968: Marcello Caetano</text>
+  </svg>`,
+  poderes76:`<svg viewBox="0 0 420 180" role="img" aria-label="Organização dos poderes na Constituição de 1976">
+    <rect width="420" height="180" rx="16" fill="var(--green-soft)" opacity=".5"/>
+    <rect x="16" y="14" width="388" height="62" rx="12" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="210" y="36" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent)">🏛️ Poder Central (Todo o país)</text>
+    <text x="210" y="58" text-anchor="middle" font-size="10.8" fill="var(--fg)">Presidente (Moderador) · Assembleia (Legislativo) · Governo (Executivo) · Tribunais (Judicial)</text>
+    <rect x="16" y="90" width="186" height="74" rx="12" fill="var(--card)" stroke="var(--green)" stroke-width="2"/>
+    <text x="109" y="116" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--green)">🏝️ Poder Regional</text>
+    <text x="109" y="138" text-anchor="middle" font-size="11" fill="var(--fg)">Açores e Madeira</text>
+    <text x="109" y="154" text-anchor="middle" font-size="10" fill="var(--muted)">Governo e Assembleia Regional</text>
+    <rect x="218" y="90" width="186" height="74" rx="12" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
+    <text x="311" y="116" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--terracotta)">🏘️ Poder Local</text>
+    <text x="311" y="138" text-anchor="middle" font-size="11" fill="var(--fg)">Municípios e Freguesias</text>
+    <text x="311" y="154" text-anchor="middle" font-size="10" fill="var(--muted)">Câmara Municipal e Junta</text>
+  </svg>`,
+  mundo:`<svg viewBox="0 0 420 170" role="img" aria-label="Portugal nas organizações internacionais">
+    <rect width="420" height="170" rx="16" fill="var(--accent-soft)" opacity=".45"/>
+    <text x="210" y="26" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--accent)">🌐 Portugal no Mundo</text>
+    <g transform="translate(14 40)">
+      <rect width="190" height="52" rx="12" fill="var(--card)" stroke="#1e3c8c" stroke-width="2"/>
+      <text x="95" y="23" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3c8c">🇪🇺 União Europeia (1986)</text>
+      <text x="95" y="41" text-anchor="middle" font-size="10.5" fill="var(--muted)">Fundos comunitários e Euro</text>
+    </g>
+    <g transform="translate(216 40)">
+      <rect width="190" height="52" rx="12" fill="var(--card)" stroke="#2b7bb9" stroke-width="2"/>
+      <text x="95" y="23" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2b7bb9">🕊️ ONU (1945)</text>
+      <text x="95" y="41" text-anchor="middle" font-size="10.5" fill="var(--muted)">Paz, UNESCO, UNICEF, OMS</text>
+    </g>
+    <g transform="translate(14 104)">
+      <rect width="190" height="52" rx="12" fill="var(--card)" stroke="var(--green)" stroke-width="2"/>
+      <text x="95" y="23" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--green)">🗣️ CPLP (1996) e PALOP</text>
+      <text x="95" y="41" text-anchor="middle" font-size="10.5" fill="var(--muted)">Língua portuguesa e cooperação</text>
+    </g>
+    <g transform="translate(216 104)">
+      <rect width="190" height="52" rx="12" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
+      <text x="95" y="23" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--terracotta)">🛡️ NATO (1949)</text>
+      <text x="95" y="41" text-anchor="middle" font-size="10.5" fill="var(--muted)">Aliança militar de defesa</text>
+    </g>
+  </svg>`,
+  campocidade:`<svg viewBox="0 0 420 175" role="img" aria-label="Relação de complementaridade entre campo e cidade">
+    <rect width="420" height="175" rx="16" fill="var(--green-soft)" opacity=".5"/>
+    <rect x="14" y="22" width="154" height="130" rx="14" fill="var(--card)" stroke="var(--green)" stroke-width="2.5"/>
+    <text x="91" y="48" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--green)">🌾 Espaço Rural</text>
+    <text x="91" y="74" text-anchor="middle" font-size="11" fill="var(--fg)">Fornece alimentos</text>
+    <text x="91" y="94" text-anchor="middle" font-size="11" fill="var(--fg)">Natureza e calma</text>
+    <text x="91" y="122" text-anchor="middle" font-size="10" fill="var(--terracotta)">Desafio: despovoamento</text>
+    <text x="91" y="138" text-anchor="middle" font-size="10" fill="var(--muted)">Solução: turismo rural</text>
+    <text x="210" y="76" text-anchor="middle" font-size="22" font-weight="800" fill="var(--accent)">⇄</text>
+    <text x="210" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">Interdependência</text>
+    <rect x="252" y="22" width="154" height="130" rx="14" fill="var(--card)" stroke="var(--accent)" stroke-width="2.5"/>
+    <text x="329" y="48" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--accent)">🏙️ Espaço Urbano</text>
+    <text x="329" y="74" text-anchor="middle" font-size="11" fill="var(--fg)">Indústria e emprego</text>
+    <text x="329" y="94" text-anchor="middle" font-size="11" fill="var(--fg)">Hospitais e escolas</text>
+    <text x="329" y="122" text-anchor="middle" font-size="10" fill="var(--terracotta)">Desafio: trânsito/poluição</text>
+    <text x="329" y="138" text-anchor="middle" font-size="10" fill="var(--muted)">Solução: ETAR e parques</text>
+  </svg>`,
+  patrimonio:`<svg viewBox="0 0 420 175" role="img" aria-label="Tipos de património em Portugal">
+    <rect width="420" height="175" rx="16" fill="var(--yellow-soft)" opacity=".5"/>
+    <text x="210" y="26" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--accent)">🏛️ O Nosso Património a Proteger</text>
+    <g transform="translate(14 42)">
+      <rect width="124" height="116" rx="14" fill="var(--card)" stroke="var(--green)" stroke-width="2"/>
+      <text x="62" y="34" text-anchor="middle" font-size="22">🏞️</text>
+      <text x="62" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="var(--green)">Natural</text>
+      <text x="62" y="80" text-anchor="middle" font-size="10.5" fill="var(--fg)">Peneda-Gerês</text>
+      <text x="62" y="98" text-anchor="middle" font-size="10.5" fill="var(--muted)">Reservas e ODS</text>
+    </g>
+    <g transform="translate(148 42)">
+      <rect width="124" height="116" rx="14" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
+      <text x="62" y="34" text-anchor="middle" font-size="22">🏰</text>
+      <text x="62" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--terracotta)">Cultural Material</text>
+      <text x="62" y="80" text-anchor="middle" font-size="10.5" fill="var(--fg)">Torre de Belém</text>
+      <text x="62" y="98" text-anchor="middle" font-size="10.5" fill="var(--muted)">Monumentos</text>
+    </g>
+    <g transform="translate(282 42)">
+      <rect width="124" height="116" rx="14" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="62" y="34" text-anchor="middle" font-size="22">🎸</text>
+      <text x="62" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent)">Cultural Imaterial</text>
+      <text x="62" y="80" text-anchor="middle" font-size="10.5" fill="var(--fg)">Fado · Cante</text>
+      <text x="62" y="98" text-anchor="middle" font-size="10.5" fill="var(--muted)">UNESCO</text>
+    </g>
+  </svg>`,
+  global:`<svg viewBox="0 0 420 175" role="img" aria-label="Modos de transporte e Aldeia Global">
+    <rect width="420" height="175" rx="16" fill="var(--accent-soft)" opacity=".45"/>
+    <text x="210" y="26" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--accent)">🌐 Transportes, Telecomunicações e Aldeia Global</text>
+    <g transform="translate(14 42)">
+      <rect width="124" height="72" rx="12" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
+      <text x="62" y="28" text-anchor="middle" font-size="20">🚗🚂</text>
+      <text x="62" y="50" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--terracotta)">Terrestres</text>
+      <text x="62" y="65" text-anchor="middle" font-size="9.5" fill="var(--muted)">Estradas e comboios</text>
+    </g>
+    <g transform="translate(148 42)">
+      <rect width="124" height="72" rx="12" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="62" y="28" text-anchor="middle" font-size="20">🚢</text>
+      <text x="62" y="50" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent)">Aquáticos</text>
+      <text x="62" y="65" text-anchor="middle" font-size="9.5" fill="var(--muted)">Marítimos e fluviais</text>
+    </g>
+    <g transform="translate(282 42)">
+      <rect width="124" height="72" rx="12" fill="var(--card)" stroke="var(--green)" stroke-width="2"/>
+      <text x="62" y="28" text-anchor="middle" font-size="20">✈️</text>
+      <text x="62" y="50" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--green)">Aéreos</text>
+      <text x="62" y="65" text-anchor="middle" font-size="9.5" fill="var(--muted)">Rápidos a longas dist.</text>
+    </g>
+    <rect x="28" y="126" width="364" height="34" rx="17" fill="var(--accent)"/>
+    <text x="210" y="147" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">↓ Distância-tempo e Distância-custo → "Aldeia Global" (Cuidado: fake news!)</text>
+  </svg>`
+};
+
+
 /* HGP 6.º Ano — Motor Principal (PT-PT, Offline-First, Acessível) */
 const UNITS = [...UNITS_1_4, ...UNITS_5_8];
 
@@ -3058,8 +3344,9 @@ function lessonStep(st,s,L){
     <div class="opts">${c.o.map((o,k)=>`<button class="opt lopt" data-k="${k}">${o}</button>`).join('')}</div><div id="lfb"></div></div>`}
   const rows=st.rows?`<div class="lrows">${st.rows.map(([e,p])=>`<div class="lrow">
     <span class="tx"><span class="en">${e}</span><span class="pt">${p}</span></span><button class="lsay" data-say="${esc(plain(e+'. '+p))}" aria-label="Ouvir">${SPK}</button></div>`).join('')}</div>`:'';
-  const img=st.pic?`<figure class="lpic"><img src="${st.pic}" alt="${esc(st.cap||st.t)}" loading="lazy">${st.cap?`<figcaption>${esc(st.cap)}</figcaption>`:''}</figure>`:'';
-  return `<div class="lstep"><h3>${st.t}</h3>${img}${st.what?`<div class="lwhat">${st.what}</div>`:''}${rows}
+  const visual=st.pic?`<figure class="lpic"><img src="${st.pic}" alt="${esc(st.cap||st.t)}" loading="lazy">${st.cap?`<figcaption>${esc(st.cap)}</figcaption>`:''}</figure>`
+    :st.diag&&EDU_DIAGRAMS[st.diag]?`<figure class="lpic ldiag">${EDU_DIAGRAMS[st.diag]}${st.cap?`<figcaption>${esc(st.cap)}</figcaption>`:''}</figure>`:'';
+  return `<div class="lstep"><h3>${st.t}</h3>${visual}${st.what?`<div class="lwhat">${st.what}</div>`:''}${rows}
     ${st.trick?`<div class="lbox ltrick">${pip('happy',40)}<div><b class="bt">Truque ${PG.da} ${PG.n}</b><div>${st.trick}</div></div></div>`:''}
     ${st.warn?`<div class="lbox lwarn"><span class="lwi">!</span><div><b class="bt">Cuidado!</b><div>${st.warn}</div></div></div>`:''}</div>`;
 }
@@ -3095,11 +3382,14 @@ function lessonIntro(L){
 function intro(){
   const s=S.sec;
   const L=LESSONS[S.unit.id+'|'+s.id];if(L)return lessonIntro(L);
+  const vis=s.intro&&s.intro.pic?`<figure class="lpic"><img src="${s.intro.pic}" alt="${esc(s.intro.cap||s.en)}" loading="lazy">${s.intro.cap?`<figcaption>${esc(s.intro.cap)}</figcaption>`:''}</figure>`
+    :s.intro&&s.intro.diag&&EDU_DIAGRAMS[s.intro.diag]?`<figure class="lpic ldiag">${EDU_DIAGRAMS[s.intro.diag]}${s.intro.cap?`<figcaption>${esc(s.intro.cap)}</figcaption>`:''}</figure>`:'';
   app.innerHTML=`
   <button class="back" id="bk" style="align-self:flex-start">← Voltar</button>
   <div class="card">
     <div class="qrow"><span class="ic big" style="background:var(--yellow-soft)">${secIcon(s)}</span><div style="flex:1;min-width:0" class="head"><p class="sub">Lembra-te</p><h2>${s.en}</h2></div>
     ${(s.intro&&s.intro.say)||s.story?`<div class="spbar">${speedBtnHtml()}<button class="say" id="sp" aria-label="Ouvir">${SPK}</button></div>`:''}</div>
+    ${vis}
     ${(s.intro&&s.intro.html)||''}
     ${s.story?`<div class="story" id="introst">${storyHtml(s)}</div>`:''}
     <button class="big" id="go">Começar</button>
