@@ -1,5 +1,6 @@
 // Offline cache. Change VERSION whenever index.html changes so tablets pick up the update.
-const VERSION = 'hgp6-v14';
+const VERSION = 'hgp6-v15';
+const AUDIO_CACHE = 'hgp6-audio-v1';
 const FILES = [
   './',
   './index.html',
@@ -27,11 +28,23 @@ self.addEventListener('install', e => {
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== AUDIO_CACHE).map(k => caches.delete(k)))));
   self.clients.claim();
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  if (url.pathname.includes('/audio/')) {
+    e.respondWith(
+      caches.open(AUDIO_CACHE).then(cache =>
+        cache.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+          if (res && res.ok) cache.put(e.request, res.clone());
+          return res;
+        }))
+      )
+    );
+    return;
+  }
   if (e.request.mode === 'navigate') {
     e.respondWith(
       fetch(e.request)
