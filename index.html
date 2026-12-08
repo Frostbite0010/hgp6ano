@@ -789,12 +789,20 @@ button.big:disabled{background:var(--line);color:var(--fg);box-shadow:none;opaci
 }
 .build.steps .tile.ok::before{background:var(--green)}
 .build.steps .tile.bad::before{background:var(--try)}
-/* First-time Tutorial list */
-.tutlist{display:flex;flex-direction:column;gap:10px}
-.tutitem{display:flex;align-items:flex-start;gap:12px;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
-.tutitem .tic{font-size:1.55rem;line-height:1.1;flex:0 0 34px;text-align:center}
-.tutitem b{display:block;font-family:var(--display);font-size:1.05rem;color:var(--fg)}
-.tutitem span{display:block;font-size:.9rem;color:var(--muted);line-height:1.4}
+/* In-App Spotlight Tour */
+.tour-dim{position:fixed;inset:0;background:rgba(10,18,26,.68);z-index:1000;backdrop-filter:blur(1.5px)}
+.tour-lit{position:relative!important;z-index:1002!important;box-shadow:0 0 0 4px var(--gold),0 12px 32px rgba(0,0,0,.4)!important;border-radius:20px;pointer-events:none}
+.tour-bub{
+  position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  width:min(600px,calc(100vw - 24px));z-index:1003;
+  background:var(--card);color:var(--fg);border:3px solid var(--gold);border-radius:24px;
+  padding:16px 18px;box-shadow:0 16px 40px rgba(0,0,0,.42);
+  display:flex;flex-direction:column;gap:12px;
+}
+.tour-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tour-body{display:flex;align-items:center;gap:14px}
+.tour-nav{display:flex;gap:10px;justify-content:flex-end}
+.tour-nav button{flex:1}
 /* Lesson Illustrations */
 .lpic{margin:0;border-radius:18px;overflow:hidden;border:2px solid var(--line);background:var(--card);box-shadow:0 6px 16px rgba(20,54,86,.12)}
 .lpic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
@@ -4496,79 +4504,69 @@ document.addEventListener('keydown',e=>{
   if(idx!==undefined){const b=app.querySelectorAll('.opt')[idx];if(b&&!b.disabled)b.click()}
 });
 
-/* Tutorial interativo na primeira abertura (e repetível nas opções) */
-function showTutorial(replay=false){
+/* Tutorial interativo em cima do ecrã inicial (Luso/Lusa aponta e explica cada parte) */
+function showTutorial(){
   stopSpeak();
-  let step=0;
+  if(!app.querySelector('.hero.explorer'))home();
+  const existing=$('#tourroot');if(existing)existing.remove();
   const steps=[
-    {
-      badge:'Passo 1 de 4 · Bem-vindo!',
-      title:'Olá! Vamos viajar por Portugal!',
-      say:'Olá! Bem-vindo à Viagem por Portugal! Escolhe se queres estudar com a Lusa ou com o Luso.',
-      html:()=>`<div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
-        ${pip('happy',108,WR.wear)}
-        <p>Eu vou acompanhar-te em toda a matéria de <b>HGP do 6.º Ano</b> — ao teu ritmo, sem pressas e sem castigos!</p>
-        <p class="label" style="margin:0">Escolhe a tua raposa exploradora:</p>
-        ${genderPick()}
-      </div>`
-    },
-    {
-      badge:'Passo 2 de 4 · Como estudar',
-      title:'O que encontras em cada unidade',
-      say:'Em cada unidade tens palavras-chave em cartões que viram, resumos com imagens, leitura, escrita guiada e um teste final.',
-      html:()=>`<div class="tutlist">
-        <div class="tutitem"><span class="tic">🔄</span><div><b>Palavras-chave (4 + 4)</b><span>Toca nos cartões para virar e aprender os termos importantes.</span></div></div>
-        <div class="tutitem"><span class="tic">🖼️</span><div><b>Aprender e Praticar</b><span>Vês primeiro um resumo com imagens e depois respondes a perguntas curtas.</span></div></div>
-        <div class="tutitem"><span class="tic">📖</span><div><b>Leitura e Escrita guiada</b><span>Ouve frase a frase com Foco de leitura e escreve passo a passo.</span></div></div>
-        <div class="tutitem"><span class="tic">⭐</span><div><b>Teste final e Pergunta Bónus</b><span>Se estiveres numa boa série, desbloqueias um desafio extra por +5 moedas!</span></div></div>
-      </div>`
-    },
-    {
-      badge:'Passo 3 de 4 · Ajudas',
-      title:'Ajudas sempre à mão!',
-      say:'Não tenhas medo de errar! Tens botões para ouvir mais devagar, ver dicas e consultar o resumo sempre que precisares.',
-      html:()=>`<div class="tutlist">
-        <div class="tutitem"><span class="tic">🔊</span><div><b>Ouvir em voz alta + 🐢 Lento</b><span>Carrega no altifalante para ouvir perguntas e opções. Usa 🐢 Lento se quiseres mais devagar.</span></div></div>
-        <div class="tutitem"><span class="tic">💡</span><div><b>Ajuda / Dica e Ver o resumo</b><span>Podes abrir a dica ou espreitar o resumo em qualquer pergunta!</span></div></div>
-        <div class="tutitem"><span class="tic">💛</span><div><b>Zero pressão, zero "game over"</b><span>Sem relógio a contar. As perguntas que custarem voltam nos <b>Desafios</b> para treinares depois.</span></div></div>
-      </div>`
-    },
-    {
-      badge:'Passo 4 de 4 · Explorar e ganhar',
-      title:'Explora, joga e coleciona!',
-      say:'Podes explorar a Linha do Tempo e o Mapa de Portugal, ganhar moedas para o guarda-roupa, o quarto e as vinte e quatro cartas de Portugal!',
-      html:()=>`<div class="tutlist">
-        <div class="tutitem"><span class="tic">⏳</span><div><b>Linha do Tempo e 🗺️ Mapa de Portugal</b><span>Explora datas (1706–2002) e lugares no mapa, com mini-jogos de +3 moedas.</span></div></div>
-        <div class="tutitem"><span class="tic">🪙</span><div><b>Moedas, Roupas, Quarto e Cartas</b><span>Ganha moedas ao estudar para vestir ${PG.a} ${PG.n}, decorar o quarto e colecionar 24 cartas de Portugal!</span></div></div>
-        <div class="tutitem"><span class="tic">🔒</span><div><b>Para os pais</b><span>Na Área dos pais (código de 4 números) podem ver o progresso e abrir ou fechar unidades.</span></div></div>
-      </div>`
-    }
-  ];
-  const draw=()=>{
-    const st=steps[step],last=step===steps.length-1;
-    app.innerHTML=`
-    <div class="ltop"><span class="bonusbadge" style="background:var(--accent-soft);color:var(--accent)">${st.badge}</span><button class="back" id="tskip">Saltar</button></div>
-    <div class="card pop">
-      <div class="qrow"><h2 style="flex:1">${st.title}</h2><div class="spbar">${speedBtnHtml()}<button class="say" id="tsp" aria-label="Ouvir">${SPK}</button></div></div>
-      <div class="ldots" aria-label="Passo ${step+1} de ${steps.length}">${steps.map((_,k)=>`<i class="${k===step?'on':k<step?'done':''}"></i>`).join('')}</div>
-      ${st.html()}
-      <div class="lnav">
-        ${step?'<button class="lprev" id="tpv">← Anterior</button>':''}
-        <button class="big" id="tnx">${last?'🚀 Começar a Viagem!':'Seguinte →'}</button>
-      </div>
-    </div>`;
-    bindSpeedBtn();
-    $('#tsp').onclick=()=>speak(st.say);
-    $('#tskip').onclick=()=>{stopSpeak();store.set('tutdone',true);home()};
-    const pv=$('#tpv');if(pv)pv.onclick=()=>{stopSpeak();step--;draw()};
-    $('#tnx').onclick=()=>{stopSpeak();if(!last){step++;draw()}else{store.set('tutdone',true);chime(true);home()}};
-    if(step===0)bindGenderPick(()=>draw());
-    top0();
+    {sel:'.hchips', t:'A tua barra de progresso', d:'Aqui em cima vês os teus dias seguidos, as tuas moedas, as medalhas e o botão para mudar entre modo claro e escuro!'},
+    {sel:'.factbar', t:'Curiosidade do dia', d:'Aqui descobres factos divertidos do manual de HGP. Toca no altifalante para ouvir ou em ↻ para ver outra curiosidade!'},
+    {sel:'.expduo', t:'Linha do Tempo e Mapa de Portugal', d:'Explora datas de 1706 a 2002 na Linha do Tempo e lugares no Mapa de Portugal! Cada um tem um mini-jogo de +3 moedas.'},
+    {sel:'.etabs', t:'Escolhe a época', d:'Usa estes botões para filtrar as unidades por época: Sécs. XVIII–XIX, Século XX ou Portugal Hoje.'},
+    {sel:'.jpath .sec.unit', t:'Toca numa unidade para jogar!', d:'Dentro de cada unidade tens cartões 3D de palavras-chave, resumos com imagens, leitura, escrita guiada e teste final — sempre sem temporizador e com dicas!'},
+    {sel:'.xgrid', t:'Os teus prémios!', d:`Usa as moedas que ganhares para vestir ${PG.a} ${PG.n} no Guarda-roupa, decorar o Quarto, abrir Cartas de Portugal e colecionar Medalhas!`}
+  ].filter(s=>app.querySelector(s.sel));
+  if(!steps.length)return;
+  let i=0,litEl=null;
+  const root=document.createElement('div');root.id='tourroot';
+  root.innerHTML=`<div class="tour-dim" id="tdim"></div><div class="tour-bub pop" id="tbub" role="dialog" aria-live="polite"></div>`;
+  document.body.appendChild(root);
+  const cleanup=()=>{
+    stopSpeak();
+    if(litEl)litEl.classList.remove('tour-lit');
+    root.remove();
+    document.removeEventListener('keydown',onKey);
+    store.set('tutdone',true);
   };
-  draw();
+  const onKey=e=>{if(e.key==='Escape')cleanup()};
+  document.addEventListener('keydown',onKey);
+  $('#tdim').onclick=cleanup;
+  const show=()=>{
+    stopSpeak();
+    if(litEl)litEl.classList.remove('tour-lit');
+    const st=steps[i],last=i===steps.length-1;
+    litEl=app.querySelector(st.sel);
+    if(litEl){
+      litEl.classList.add('tour-lit');
+      litEl.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    $('#tbub').innerHTML=`
+      <div class="tour-top">
+        <span class="bonusbadge" style="background:var(--accent-soft);color:var(--accent)">👆 Passo ${i+1} de ${steps.length}</span>
+        <button type="button" class="back" id="tskip" style="padding:4px 10px;font-size:.85rem">Saltar</button>
+      </div>
+      <div class="tour-body">
+        ${pip('happy',64,WR.wear)}
+        <div style="flex:1;min-width:0">
+          <div class="qrow" style="gap:8px;align-items:center"><b style="font-family:var(--display);font-size:1.15rem;flex:1">${st.t}</b><button type="button" class="say" id="tsp" aria-label="Ouvir" style="width:40px;height:40px">${SPK}</button></div>
+          <p style="font-size:.94rem;line-height:1.45;margin-top:4px">${st.d}</p>
+        </div>
+      </div>
+      <div class="tour-nav">
+        ${i?'<button type="button" class="big alt" id="tpv" style="padding:10px 16px;font-size:.95rem">← Anterior</button>':''}
+        <button type="button" class="big" id="tnx" style="padding:10px 18px;font-size:.95rem">${last?'🚀 Vamos jogar!':'Seguinte →'}</button>
+      </div>`;
+    $('#tskip').onclick=cleanup;
+    $('#tsp').onclick=()=>speak(st.t+'. '+st.d);
+    const pv=$('#tpv');if(pv)pv.onclick=()=>{i--;show()};
+    $('#tnx').onclick=()=>{if(!last){i++;show()}else{chime(true);cleanup()}};
+  };
+  show();
 }
 
-if(!store.get('tutdone',false))showTutorial(); else home();
+home();
+if(!store.get('tutdone',false))setTimeout(showTutorial,450);
 if(window.PWA_BUILD&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 </script>
