@@ -790,6 +790,7 @@ button.big:disabled{background:var(--line);color:var(--fg);box-shadow:none;opaci
 .build.steps .tile.ok::before{background:var(--green)}
 .build.steps .tile.bad::before{background:var(--try)}
 /* In-App Spotlight Tour (true cutout ring — no blur or stacking-context bugs) */
+html,body{overflow-x:clip}
 body.tour-open{padding-bottom:300px}
 .tour-catch{position:fixed;inset:0;z-index:1000;background:transparent}
 .tour-ring{
@@ -798,8 +799,9 @@ body.tour-open{padding-bottom:300px}
   box-shadow:0 0 0 9999px rgba(10,18,26,.76),0 0 22px rgba(244,185,66,.32);
 }
 .tour-bub{
-  position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);
-  width:min(600px,calc(100vw - 24px));z-index:1003;
+  position:fixed;left:0;right:0;margin-inline:auto;
+  bottom:max(12px,env(safe-area-inset-bottom,0px));
+  width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;z-index:1003;
   background:var(--card);color:var(--fg);border:3px solid var(--gold);border-radius:24px;
   padding:16px 18px;box-shadow:0 16px 40px rgba(0,0,0,.42);
   display:flex;flex-direction:column;gap:12px;
@@ -808,6 +810,65 @@ body.tour-open{padding-bottom:300px}
 .tour-body{display:flex;align-items:center;gap:14px}
 .tour-nav{display:flex;gap:10px;justify-content:flex-end}
 .tour-nav button{flex:1}
+
+/* Responsive polish: Mobile Portrait, Mobile Landscape, Tablet & Desktop */
+@media (max-width:520px){
+  .factbar{row-gap:8px}
+  .fbadge{margin-right:auto}
+  .ftext{order:3;flex:1 1 100%;min-width:0}
+}
+@media (max-width:480px){
+  .herorow{padding:14px 16px 16px;gap:10px}
+  .hero.explorer h1,.hero.explorer .apptitle{font-size:clamp(1.45rem,6vw,1.9rem)}
+  .hero.explorer .pip{width:64px;height:auto}
+  .hchips{gap:6px}
+  .hchip{min-height:38px;padding:3px 11px 3px 7px;font-size:.95rem}
+  .sec.unit{padding:14px;gap:12px}
+  .sec.unit .en{font-size:1.22rem}
+  .ic.big{flex:0 0 50px;width:50px;height:50px;border-radius:14px}
+  .ic.big svg{width:36px;height:36px}
+  .qrow{flex-wrap:wrap;gap:10px}
+  .qrow .spbar{margin-left:auto}
+  .q{font-size:1.2rem;line-height:1.45}
+  .say{flex:0 0 44px;height:44px}
+  .say svg{width:22px;height:22px}
+  .opt{font-size:1.06rem;padding:12px 14px;gap:12px;min-height:56px}
+  .opt .k{flex:0 0 32px;height:32px;font-size:.92rem}
+  .osay{flex:0 0 42px}
+  button.big{font-size:1.15rem;padding:14px 16px}
+  .f3d-inner{min-height:220px}
+  .f3d-face{padding:16px 14px;overflow-y:auto}
+  .tour-bub{padding:13px 14px;gap:10px;border-radius:20px;width:calc(100vw - 20px)}
+  .tour-body{gap:10px}
+  .tour-body .pip{width:52px;height:auto}
+  .tour-body b{font-size:1.02rem!important}
+  .tour-body p{font-size:.88rem!important;line-height:1.4!important}
+}
+@media (max-width:420px){
+  .cpack{gap:6px}
+  .cpack .ccard{padding:6px 4px;border-width:3px}
+  .cpack .ccard .cname{font-size:.74rem}
+  .etab{padding:6px 11px;font-size:.82rem}
+  .jpath{padding-left:18px}
+  .jpath::before{left:9px}
+  .jdot{left:-21px;width:22px;height:22px;font-size:.74rem}
+}
+@media (orientation:landscape) and (max-height:520px){
+  body.tour-open{padding-bottom:175px}
+  .tour-bub{padding:8px 12px;gap:6px;border-radius:16px;width:min(720px,calc(100vw - 24px));bottom:max(6px,env(safe-area-inset-bottom,0px))}
+  .tour-top .bonusbadge{padding:2px 9px;font-size:.76rem}
+  .tour-body{gap:8px}
+  .tour-body .pip{width:38px;height:auto}
+  .tour-body .say{flex:0 0 34px!important;width:34px!important;height:34px!important}
+  .tour-body b{font-size:.96rem!important}
+  .tour-body p{font-size:.8rem!important;line-height:1.3!important;margin-top:2px!important}
+  .tour-nav{gap:8px}
+  .tour-nav button{padding:6px 12px!important;font-size:.84rem!important}
+  .ptmap{max-height:66vh;width:auto}
+  .lpic img{max-height:54vh}
+  .stickynext{position:static;background:none;padding-top:0}
+  .f3d-inner{min-height:165px}
+}
 /* Lesson Illustrations */
 .lpic{margin:0;border-radius:18px;overflow:hidden;border:2px solid var(--line);background:var(--card);box-shadow:0 6px 16px rgba(20,54,86,.12)}
 .lpic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
@@ -2361,7 +2422,7 @@ function mapSvg(activeId,quizMode=false){
       return `<g class="mpin ${on?'on':''}" data-p="${p.id}" tabindex="0" role="button" aria-label="${p.name}">
         ${on?`<circle class="mping" cx="${p.x}" cy="${p.y}" r="14" fill="none" stroke="var(--terracotta)" stroke-width="2.5"/>`:''}
         <circle cx="${p.x}" cy="${p.y}" r="${on?12:8.5}" fill="${on?'var(--terracotta)':'var(--accent)'}" stroke="#fff" stroke-width="2.5"/>
-        ${!quizMode?`<text x="${p.x+(p.x<80?0:14)}" y="${p.y+(p.x<80?24:4)}" text-anchor="${p.x<80?'middle':'start'}" font-size="11" font-weight="700" fill="var(--fg)">${p.name}</text>`:''}
+        ${!quizMode?`<text x="${p.id==='geres'?p.x-14:p.x+(p.x<80?0:14)}" y="${p.y+(p.x<80?24:4)}" text-anchor="${p.id==='geres'?'end':p.x<80?'middle':'start'}" font-size="11" font-weight="700" fill="var(--fg)">${p.name}</text>`:''}
       </g>`;
     }).join('')}
   </svg>`;
@@ -4109,7 +4170,7 @@ function roomSvg(extra){
   const place=i=>{const [x,y,w,h]=i.box;return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 64 64" ${i.stretch?'preserveAspectRatio="none"':''} class="${i.id===extra&&!RM.own.includes(i.id)?'rtry':''}">${rart(i.art)}</svg>`};
   const back=show.filter(i=>i.z<45),front=show.filter(i=>i.z>=45);
   let p=pip('happy',82);const tall=p.includes('viewBox="0 -14');
-  p=p.replace('<svg class="pip"',`<svg x="160" y="${tall?128:145}"`);
+  p=p.replace('<svg ',`<svg x="159" y="${tall?118:135}" `);
   return `<svg class="roomsvg room3d" viewBox="0 0 400 250" role="img" aria-label="O quarto ${PG.da} ${PG.n}">
    <defs>
      <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f0dcc2"/><stop offset="100%" stop-color="#fbeedd"/></linearGradient>
