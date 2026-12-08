@@ -778,6 +778,17 @@ button.big:disabled{background:var(--line);color:var(--fg);box-shadow:none;opaci
 .mpin{cursor:pointer}
 .mpin circle{transition:r .15s,fill .15s}
 .mpin:hover circle{fill:var(--terracotta)}
+/* Numbered vertical list for ordering steps */
+.build.steps{flex-direction:column;align-items:stretch;gap:10px;counter-reset:ord}
+.build.steps:empty::before{content:"1.º → 2.º → 3.º … toca nos cartões abaixo";color:var(--muted);font-size:.95rem;padding:4px 6px}
+.build.steps .tile{display:flex;align-items:center;gap:12px;text-align:left;width:100%;counter-increment:ord}
+.build.steps .tile::before{
+  content:counter(ord); flex:0 0 30px; width:30px; height:30px; border-radius:50%;
+  background:var(--accent); color:#fff; font-family:var(--display); font-weight:800; font-size:.95rem;
+  display:grid; place-items:center;
+}
+.build.steps .tile.ok::before{background:var(--green)}
+.build.steps .tile.bad::before{background:var(--try)}
 /* Bonus Question styling */
 .bonuscard{border:3px solid var(--gold);background:linear-gradient(180deg,var(--yellow-soft) 0%,var(--card) 26%)}
 .bonusbadge{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#2b1e00;font-family:var(--display);font-weight:800;font-size:.86rem;padding:4px 12px;border-radius:999px;letter-spacing:.02em}
@@ -3035,8 +3046,8 @@ function question(){
     <div class="help"><div class="helprow">${q.pt?`<button class="helpbtn${alwaysPt?' on':''}" id="hp">Ajuda / Dica</button>`:''}${ruleHtml?`<button class="helpbtn" id="rb">${pic('book',18)} Ver o resumo</button>`:''}</div>
       ${q.pt?`<div class="helptx" id="hpt" ${alwaysPt?'':'hidden'}><span>${q.pt}</span><button class="helpbtn" id="hps" aria-label="Ouvir a dica">${SPK}</button></div>`:''}
       ${ruleHtml?`<div class="rulebox" id="rbx" hidden>${ruleHtml}</div>`:''}</div>
-    ${isOrder?`<p class="sub" style="margin:0">${isLetterTile?'Toca nas letras pela ordem certa:':'Toca nos cartões pela ordem certa (do primeiro para o último):'}</p>
-      <div class="build ${isLetterTile?'letters':''}" id="bld"></div><div class="tiles ${isLetterTile?'letters':''}" id="tls">${tilesArr.map((w,i)=>`<button class="tile" data-i="${i}">${w}</button>`).join('')}</div>
+    ${isOrder?`<p class="sub" style="margin:0">${isLetterTile?'Toca nas letras pela ordem certa:':'Toca nos cartões pela ordem certa (do 1.º para o último):'}</p>
+      <div class="build ${isLetterTile?'letters':'steps'}" id="bld"></div><div class="tiles ${isLetterTile?'letters':''}" id="tls">${tilesArr.map((w,i)=>`<button class="tile" data-i="${i}">${w}</button>`).join('')}</div>
       <div class="row"><button class="big" id="chk">Verificar</button><button class="big alt" id="rst">Recomeçar</button>${q._asTiles?`<button class="big alt" id="swkb">Usar teclado</button>`:''}</div>`
     :isType?`<div id="slts">${slotsHtml(q.a[0],'')}</div><input class="field" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escreve aqui">
       <div class="row"><button class="big" id="chk">Verificar</button><button class="big alt" id="hint">Dica: +1 letra</button>${canTiles?`<button class="big alt" id="swtl">Usar letras</button>`:''}</div>`
