@@ -2196,7 +2196,7 @@ function timelineScreen(back=home){
       ${speedBtnHtml()}
     </div>
     <p class="sub">Toca num ano para ouvir o que aconteceu, ou joga ao desafio <b>"Antes ou Depois?"</b> para ganhar moedas!</p>
-    <button class="big" id="playtl">🎲 Jogar: Antes ou Depois? (+3 moedas)</button>
+    <button class="big" id="playtl">🎲 Jogar: Antes ou Depois? <span class="nw">(+3 moedas)</span></button>
     <div class="tline">
       ${TIMELINE_EVENTS.map((e,i)=>`<button class="titem" data-i="${i}">
         <span class="tyear">${e.y}</span>
@@ -2347,7 +2347,7 @@ function mapScreen(back=home){
           <button class="say" id="msp" aria-label="Ouvir">${SPK}</button>
         </div>
       </div>
-      <button class="big" id="playmap">🧭 Desafio do Mapa (+3 moedas)</button>
+      <button class="big" id="playmap">🧭 Desafio do Mapa <span class="nw">(+3 moedas)</span></button>
     </div>`;
     $('#bk').onclick=()=>{stopSpeak();back()};
     bindSpeedBtn();
@@ -3306,7 +3306,7 @@ function bonusPrompt(bq){
     <p>Estás numa ótima série! Queres tentar uma pergunta mais difícil para ganhar <b>+5 moedas extra</b>?</p>
     <p class="sub">Sem pressão: mesmo que erres, não perdes nenhuma estrela.</p>
     <div class="row" style="width:100%">
-      <button class="big" id="bgo">⭐ Aceitar Desafio (+5 moedas)</button>
+      <button class="big" id="bgo">⭐ Aceitar Desafio <span class="nw">(+5 moedas)</span></button>
       <button class="big alt" id="bskip">Ir para o resultado</button>
     </div>
   </div>`;
