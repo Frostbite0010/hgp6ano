@@ -828,6 +828,8 @@ body.tour-open{padding-bottom:300px}
   .ic.big{flex:0 0 50px;width:50px;height:50px;border-radius:14px}
   .ic.big svg{width:36px;height:36px}
   .qrow{flex-wrap:wrap;gap:10px}
+  .qrow .ic.big{margin-right:auto}
+  .qrow .head{flex:1 1 100%!important;order:3;min-width:0}
   .qrow .spbar{margin-left:auto}
   .q{font-size:1.2rem;line-height:1.45}
   .say{flex:0 0 44px;height:44px}
@@ -873,6 +875,54 @@ body.tour-open{padding-bottom:300px}
 .lpic{margin:0;border-radius:18px;overflow:hidden;border:2px solid var(--line);background:var(--card);box-shadow:0 6px 16px rgba(20,54,86,.12)}
 .lpic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .ldiag svg{display:block;width:100%;height:auto}
+/* Responsive HTML Visual Diagrams (never overflow on mobile) */
+.dg{padding:12px;display:flex;flex-direction:column;gap:10px;border-radius:16px}
+.dg-blue{background:color-mix(in srgb,var(--accent-soft) 55%,transparent)}
+.dg-gold{background:color-mix(in srgb,var(--yellow-soft) 55%,transparent)}
+.dg-terra{background:color-mix(in srgb,var(--terracotta-soft) 55%,transparent)}
+.dg-green{background:color-mix(in srgb,var(--green-soft) 60%,transparent)}
+.dg-t{font-family:var(--display);font-weight:800;font-size:.96rem;text-align:center;line-height:1.3;margin:0;color:var(--accent)}
+.dg-t.c-ter{color:var(--terracotta)}.dg-t.c-grn{color:var(--green)}
+.dg-grid{display:grid;gap:8px}
+.dg-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dg-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dg-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.dg-vs-mid{text-align:center;font-family:var(--display);font-weight:800;color:var(--terracotta);font-size:1rem;line-height:1.2;padding:0 2px}
+.dg-vs-mid small{display:block;font-size:.74rem;font-weight:700;color:var(--accent);margin-top:2px}
+.dg-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr);align-items:center;gap:8px}
+.dg-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.dg-arr{font-size:1.35rem;font-weight:800;color:var(--gold);text-align:center;line-height:1}
+.dg-arr-mob{display:none}
+.dg-box{background:var(--card);border:2px solid var(--line);border-radius:13px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:3px;min-width:0;overflow-wrap:break-word;word-break:break-word}
+.dg-box.b-acc{border-color:var(--accent)}.dg-box.b-ter{border-color:var(--terracotta)}.dg-box.b-grn{border-color:var(--green)}.dg-box.b-gld{border-color:var(--gold)}.dg-box.b-eu{border-color:#3b6fd4}.dg-box.b-un{border-color:#2b7bb9}
+.dg-ic{font-size:1.35rem;line-height:1.15;margin-bottom:2px}
+.dg-h{font-family:var(--display);font-weight:800;font-size:.88rem;line-height:1.28;color:var(--fg)}
+.dg-h.c-acc{color:var(--accent)}.dg-h.c-ter{color:var(--terracotta)}.dg-h.c-grn{color:var(--green)}.dg-h.c-try{color:var(--try)}.dg-h.c-eu{color:#4e83f0}.dg-h.c-un{color:#3592d6}
+.dg-p{font-size:.8rem;line-height:1.34;color:var(--fg)}
+.dg-p b{font-weight:700}
+.dg-p.c-ter{color:var(--terracotta);font-weight:700}.dg-p.c-grn{color:var(--green);font-weight:700}
+.dg-m{font-size:.76rem;line-height:1.3;color:var(--muted)}
+.dg-pill{border-radius:14px;padding:9px 12px;text-align:center;font-family:var(--display);font-weight:800;font-size:.84rem;line-height:1.35;color:#fff;overflow-wrap:break-word}
+.dg-pill.p-grn{background:var(--green)}.dg-pill.p-acc{background:var(--accent)}
+.dg-pyr{display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 0}
+.dg-tier{border-radius:12px;padding:10px 12px;text-align:center;color:#fff;font-family:var(--display);font-weight:800;font-size:.86rem;line-height:1.3;box-sizing:border-box;overflow-wrap:break-word}
+.dg-tier span{display:block;font-family:var(--font);font-weight:600;font-size:.78rem;opacity:.92;margin-top:2px}
+.dg-tier.t1{width:56%;min-width:150px;background:#1f4e79}
+.dg-tier.t2{width:78%;min-width:210px;background:#c85a32}
+.dg-tier.t3{width:100%;background:#1d8a52}
+.dg-tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative}
+.dg-tl-item{background:var(--card);border:2px solid var(--line);border-radius:13px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.dg-yr{display:inline-flex;align-items:center;justify-content:center;padding:4px 12px;border-radius:999px;font-family:var(--display);font-weight:800;font-size:.84rem;color:#fff}
+.dg-yr.y-acc{background:var(--accent)}.dg-yr.y-ter{background:var(--terracotta)}.dg-yr.y-grn{background:var(--green)}
+@media (max-width:480px){
+  .dg-3,.dg-tl{grid-template-columns:1fr}
+  .dg-2.dg-stack{grid-template-columns:1fr}
+  .dg-vs{grid-template-columns:1fr;gap:6px}
+  .dg-flow{grid-template-columns:1fr;gap:6px}
+  .dg-arr-desk{display:none}
+  .dg-arr-mob{display:inline}
+  .dg-tier.t1{width:72%}.dg-tier.t2{width:88%}.dg-tier.t3{width:100%}
+}
 .lpic figcaption{padding:8px 12px;font-size:.82rem;color:var(--muted);text-align:center;line-height:1.35}
 /* Bonus Question styling */
 .bonuscard{border:3px solid var(--gold);background:linear-gradient(180deg,var(--yellow-soft) 0%,var(--card) 26%)}
@@ -2694,284 +2744,155 @@ const BONUS_QS = {
 };
 
 
-/* Diagramas visuais educativos (SVG) para todas as páginas de explicação e segundos passos */
+/* Diagramas visuais educativos responsivos (HTML/CSS) — nunca transbordam em telemóvel */
 const EDU_DIAGRAMS = {
-  migracoes:`<svg viewBox="0 0 420 190" role="img" aria-label="Movimentos migratórios para o Brasil no século XVIII">
-    <rect width="420" height="190" rx="16" fill="var(--accent-soft)" opacity=".45"/>
-    <rect x="14" y="18" width="128" height="62" rx="12" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
-    <text x="78" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent)">🇵🇹 Europa</text>
-    <text x="78" y="62" text-anchor="middle" font-size="11" fill="var(--muted)">Colonos e Missionários</text>
-    <rect x="14" y="106" width="128" height="62" rx="12" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
-    <text x="78" y="130" text-anchor="middle" font-size="13" font-weight="800" fill="var(--terracotta)">🌍 África</text>
-    <text x="78" y="150" text-anchor="middle" font-size="11" fill="var(--muted)">Escravizados (forçado)</text>
-    <path d="M146 49 L212 88 M146 137 L212 102" stroke="var(--gold)" stroke-width="4" stroke-linecap="round"/>
-    <rect x="216" y="42" width="190" height="106" rx="14" fill="var(--card)" stroke="var(--green)" stroke-width="2.5"/>
-    <text x="311" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="var(--green)">🇧🇷 Brasil (séc. XVIII)</text>
-    <text x="311" y="92" text-anchor="middle" font-size="11.5" fill="var(--fg)">Engenhos de açúcar e minas</text>
-    <text x="311" y="114" text-anchor="middle" font-size="11.5" fill="var(--fg)">Trocas culturais e mestiçagem:</text>
-    <text x="311" y="134" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--terracotta)">Capoeira · Muqueca · Candomblé</text>
-  </svg>`,
-  ordens:`<svg viewBox="0 0 420 190" role="img" aria-label="Pirâmide da sociedade de ordens no século XVIII">
-    <rect width="420" height="190" rx="16" fill="var(--yellow-soft)" opacity=".45"/>
-    <polygon points="210,14 140,66 280,66" fill="#1f4e79"/>
-    <text x="210" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">👑 Clero</text>
-    <polygon points="134,72 286,72 322,120 98,120" fill="#c85a32"/>
-    <text x="210" y="101" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">🏰 Nobreza (Privilegiados · 0 impostos)</text>
-    <polygon points="92,126 328,126 368,176 52,176" fill="#1d8a52"/>
-    <text x="210" y="156" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">🌾 Povo e Burguesia (Pagavam impostos)</text>
-  </svg>`,
-  reformas:`<svg viewBox="0 0 420 185" role="img" aria-label="Reformas do Marquês de Pombal">
-    <rect width="420" height="185" rx="16" fill="var(--accent-soft)" opacity=".45"/>
-    <text x="210" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="var(--accent)">Os 3 Pilares das Reformas de Pombal</text>
-    <g transform="translate(14 44)">
-      <rect width="124" height="124" rx="14" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
-      <text x="62" y="34" text-anchor="middle" font-size="22">🏭</text>
-      <text x="62" y="58" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--terracotta)">Economia</text>
-      <text x="62" y="80" text-anchor="middle" font-size="10.5" fill="var(--fg)">Companhias</text>
-      <text x="62" y="96" text-anchor="middle" font-size="10.5" fill="var(--fg)">(Alto Douro)</text>
-      <text x="62" y="112" text-anchor="middle" font-size="10.5" fill="var(--fg)">e Manufaturas</text>
-    </g>
-    <g transform="translate(148 44)">
-      <rect width="124" height="124" rx="14" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
-      <text x="62" y="34" text-anchor="middle" font-size="22">⚖️</text>
-      <text x="62" y="58" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent)">Sociedade</text>
-      <text x="62" y="80" text-anchor="middle" font-size="10.5" fill="var(--fg)">Promove Burguesia</text>
-      <text x="62" y="96" text-anchor="middle" font-size="10.5" fill="var(--fg)">Expulsa Jesuítas</text>
-      <text x="62" y="112" text-anchor="middle" font-size="10.5" fill="var(--fg)">Fim escravatura*</text>
-    </g>
-    <g transform="translate(282 44)">
-      <rect width="124" height="124" rx="14" fill="var(--card)" stroke="var(--green)" stroke-width="2"/>
-      <text x="62" y="34" text-anchor="middle" font-size="22">🎓</text>
-      <text x="62" y="58" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--green)">Ensino</text>
-      <text x="62" y="80" text-anchor="middle" font-size="10.5" fill="var(--fg)">Escolas menores</text>
-      <text x="62" y="96" text-anchor="middle" font-size="10.5" fill="var(--fg)">Aula do Comércio</text>
-      <text x="62" y="112" text-anchor="middle" font-size="10.5" fill="var(--fg)">Univ. Coimbra</text>
-    </g>
-  </svg>`,
-  invasoes3:`<svg viewBox="0 0 420 175" role="img" aria-label="As três invasões francesas">
-    <rect width="420" height="175" rx="16" fill="var(--terracotta-soft)" opacity=".5"/>
-    <text x="210" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="var(--terracotta)">As 3 Invasões Francesas (1807–1811)</text>
-    <g transform="translate(14 44)">
-      <rect width="124" height="114" rx="14" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
-      <text x="62" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent)">1.ª (1807–08)</text>
-      <text x="62" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--fg)">General Junot</text>
-      <text x="62" y="72" text-anchor="middle" font-size="10.5" fill="var(--muted)">Derrotado em</text>
-      <text x="62" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--green)">Roliça e Vimeiro</text>
-    </g>
-    <g transform="translate(148 44)">
-      <rect width="124" height="114" rx="14" fill="var(--card)" stroke="var(--gold)" stroke-width="2"/>
-      <text x="62" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="var(--try)">2.ª (1809)</text>
-      <text x="62" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--fg)">Marechal Soult</text>
-      <text x="62" y="72" text-anchor="middle" font-size="10.5" fill="var(--muted)">Entrada pelo Norte</text>
-      <text x="62" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--green)">Resistência popular</text>
-    </g>
-    <g transform="translate(282 44)">
-      <rect width="124" height="114" rx="14" fill="var(--card)" stroke="var(--green)" stroke-width="2"/>
-      <text x="62" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="var(--green)">3.ª (1810–11)</text>
-      <text x="62" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--fg)">Marechal Massena</text>
-      <text x="62" y="72" text-anchor="middle" font-size="10.5" fill="var(--muted)">Travado no Buçaco</text>
-      <text x="62" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--green)">e Torres Vedras</text>
-    </g>
-  </svg>`,
-  guerracivil:`<svg viewBox="0 0 420 180" role="img" aria-label="Guerra Civil entre Liberais e Absolutistas">
-    <rect width="420" height="180" rx="16" fill="var(--accent-soft)" opacity=".45"/>
-    <rect x="16" y="20" width="166" height="94" rx="14" fill="var(--card)" stroke="var(--green)" stroke-width="2.5"/>
-    <text x="99" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="var(--green)">⚔️ Liberais (D. Pedro)</text>
-    <text x="99" y="70" text-anchor="middle" font-size="11" fill="var(--fg)">Constituição e Liberdade</text>
-    <text x="99" y="92" text-anchor="middle" font-size="10.5" fill="var(--muted)">Burguesia · Praia da Memória</text>
-    <text x="210" y="74" text-anchor="middle" font-size="16" font-weight="800" fill="var(--terracotta)">VS</text>
-    <rect x="238" y="20" width="166" height="94" rx="14" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2.5"/>
-    <text x="321" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="var(--terracotta)">👑 Absolutistas (D. Miguel)</text>
-    <text x="321" y="70" text-anchor="middle" font-size="11" fill="var(--fg)">Rei com poder absoluto</text>
-    <text x="321" y="92" text-anchor="middle" font-size="10.5" fill="var(--muted)">Nobreza e Clero</text>
-    <rect x="52" y="130" width="316" height="36" rx="18" fill="var(--green)"/>
-    <text x="210" y="153" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">✓ 1834 · Convenção de Évora-Monte: Vitória Liberal!</text>
-  </svg>`,
-  soc19:`<svg viewBox="0 0 420 180" role="img" aria-label="Mudanças na população e sociedade no século XIX">
-    <rect width="420" height="180" rx="16" fill="var(--yellow-soft)" opacity=".45"/>
-    <rect x="16" y="18" width="388" height="44" rx="12" fill="var(--card)" stroke="var(--green)" stroke-width="2"/>
-    <text x="210" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="var(--green)">🥗 Alimentação + 💉 Medicina + 🧼 Higiene = ↑ População!</text>
-    <rect x="16" y="76" width="186" height="88" rx="14" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
-    <text x="109" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent)">🧳 Migrações</text>
-    <text x="109" y="124" text-anchor="middle" font-size="11" fill="var(--fg)">Êxodo rural → Lisboa/Porto</text>
-    <text x="109" y="144" text-anchor="middle" font-size="11" fill="var(--fg)">Emigração → Brasil</text>
-    <rect x="218" y="76" width="186" height="88" rx="14" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
-    <text x="311" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--terracotta)">🏭 Nova Sociedade</text>
-    <text x="311" y="124" text-anchor="middle" font-size="11" fill="var(--fg)">↑ Burguesia ganha poder</text>
-    <text x="311" y="144" text-anchor="middle" font-size="11" fill="var(--fg)">Nasce o Operariado → Greves</text>
-  </svg>`,
-  direitos19:`<svg viewBox="0 0 420 160" role="img" aria-label="Conquistas dos direitos humanos no século XIX">
-    <rect width="420" height="160" rx="16" fill="var(--green-soft)" opacity=".55"/>
-    <text x="210" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="var(--green)">⚖️ Portugal Pioneiro nos Direitos Humanos</text>
-    <line x1="60" y1="82" x2="360" y2="82" stroke="var(--green)" stroke-width="4"/>
-    <circle cx="78" cy="82" r="24" fill="var(--accent)"/><text x="78" y="87" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">1852</text>
-    <text x="78" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--fg)">Fim pena de morte</text>
-    <text x="78" y="140" text-anchor="middle" font-size="10" fill="var(--muted)">(crimes políticos)</text>
-    <circle cx="210" cy="82" r="24" fill="var(--terracotta)"/><text x="210" y="87" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">1867</text>
-    <text x="210" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--fg)">Fim pena de morte</text>
-    <text x="210" y="140" text-anchor="middle" font-size="10" fill="var(--muted)">(crimes civis)</text>
-    <circle cx="342" cy="82" r="24" fill="var(--green)"/><text x="342" y="87" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">1869</text>
-    <text x="342" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--fg)">Fim da escravatura</text>
-    <text x="342" y="140" text-anchor="middle" font-size="10" fill="var(--muted)">(todo o Império)</text>
-  </svg>`,
-  const1911:`<svg viewBox="0 0 420 175" role="img" aria-label="Medidas da 1.ª República e Constituição de 1911">
-    <rect width="420" height="175" rx="16" fill="var(--accent-soft)" opacity=".45"/>
-    <text x="210" y="26" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--accent)">📜 Constituição de 1911 · 1.ª República</text>
-    <g transform="translate(14 42)">
-      <rect width="124" height="116" rx="14" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
-      <text x="62" y="30" text-anchor="middle" font-size="20">🏛️</text>
-      <text x="62" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent)">Sociais</text>
-      <text x="62" y="76" text-anchor="middle" font-size="10.5" fill="var(--fg)">Separação</text>
-      <text x="62" y="92" text-anchor="middle" font-size="10.5" fill="var(--fg)">Igreja–Estado</text>
-      <text x="62" y="108" text-anchor="middle" font-size="10.5" fill="var(--fg)">Registo civil</text>
-    </g>
-    <g transform="translate(148 42)">
-      <rect width="124" height="116" rx="14" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
-      <text x="62" y="30" text-anchor="middle" font-size="20">⏰</text>
-      <text x="62" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="var(--terracotta)">Laborais</text>
-      <text x="62" y="76" text-anchor="middle" font-size="10.5" fill="var(--fg)">8 horas / dia</text>
-      <text x="62" y="92" text-anchor="middle" font-size="10.5" fill="var(--fg)">Descanso semanal</text>
-      <text x="62" y="108" text-anchor="middle" font-size="10.5" fill="var(--fg)">Direito à greve</text>
-    </g>
-    <g transform="translate(282 42)">
-      <rect width="124" height="116" rx="14" fill="var(--card)" stroke="var(--green)" stroke-width="2"/>
-      <text x="62" y="30" text-anchor="middle" font-size="20">📚</text>
-      <text x="62" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="var(--green)">Educativas</text>
-      <text x="62" y="76" text-anchor="middle" font-size="10.5" fill="var(--fg)">Ensino primário</text>
-      <text x="62" y="92" text-anchor="middle" font-size="10.5" fill="var(--fg)">gratuito e obrig.</text>
-      <text x="62" y="108" text-anchor="middle" font-size="10.5" fill="var(--fg)">Univ. Lisboa/Porto</text>
-    </g>
-  </svg>`,
-  queda1rep:`<svg viewBox="0 0 420 165" role="img" aria-label="Causas da queda da 1.ª República">
-    <rect width="420" height="165" rx="16" fill="var(--terracotta-soft)" opacity=".5"/>
-    <rect x="16" y="18" width="184" height="72" rx="12" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
-    <text x="108" y="44" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--terracotta)">⚠️ Instabilidade Política</text>
-    <text x="108" y="68" text-anchor="middle" font-size="11" fill="var(--fg)">45 Governos em 16 anos!</text>
-    <rect x="220" y="18" width="184" height="72" rx="12" fill="var(--card)" stroke="var(--gold)" stroke-width="2"/>
-    <text x="312" y="44" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--try)">📉 Crise e 1.ª Guerra</text>
-    <text x="312" y="68" text-anchor="middle" font-size="11" fill="var(--fg)">1914–1918 · Preços altos</text>
-    <rect x="40" y="108" width="340" height="40" rx="20" fill="var(--accent)"/>
-    <text x="210" y="133" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">→ 28 de Maio de 1926: Golpe Militar (Gomes da Costa)</text>
-  </svg>`,
-  oposicao:`<svg viewBox="0 0 420 170" role="img" aria-label="Oposição ao Estado Novo e Guerra Colonial">
-    <rect width="420" height="170" rx="16" fill="var(--accent-soft)" opacity=".45"/>
-    <rect x="16" y="18" width="186" height="134" rx="14" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
-    <text x="109" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent)">✊ Oposição</text>
-    <text x="109" y="68" text-anchor="middle" font-size="11" fill="var(--fg)">PCP, MUD e estudantes</text>
-    <text x="109" y="90" text-anchor="middle" font-size="11" fill="var(--fg)">Artistas (Zeca Afonso)</text>
-    <text x="109" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="var(--terracotta)">1958: Humberto Delgado</text>
-    <text x="109" y="134" text-anchor="middle" font-size="10" fill="var(--muted)">(eleições fraudulentas)</text>
-    <rect x="218" y="18" width="186" height="134" rx="14" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
-    <text x="311" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="var(--terracotta)">🌍 Guerra Colonial</text>
-    <text x="311" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--fg)">1961 · Angola</text>
-    <text x="311" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="var(--fg)">1963 · Guiné-Bissau</text>
-    <text x="311" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="var(--fg)">1964 · Moçambique</text>
-    <text x="311" y="134" text-anchor="middle" font-size="10" fill="var(--muted)">1968: Marcello Caetano</text>
-  </svg>`,
-  poderes76:`<svg viewBox="0 0 420 180" role="img" aria-label="Organização dos poderes na Constituição de 1976">
-    <rect width="420" height="180" rx="16" fill="var(--green-soft)" opacity=".5"/>
-    <rect x="16" y="14" width="388" height="62" rx="12" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
-    <text x="210" y="36" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent)">🏛️ Poder Central (Todo o país)</text>
-    <text x="210" y="58" text-anchor="middle" font-size="10.8" fill="var(--fg)">Presidente (Moderador) · Assembleia (Legislativo) · Governo (Executivo) · Tribunais (Judicial)</text>
-    <rect x="16" y="90" width="186" height="74" rx="12" fill="var(--card)" stroke="var(--green)" stroke-width="2"/>
-    <text x="109" y="116" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--green)">🏝️ Poder Regional</text>
-    <text x="109" y="138" text-anchor="middle" font-size="11" fill="var(--fg)">Açores e Madeira</text>
-    <text x="109" y="154" text-anchor="middle" font-size="10" fill="var(--muted)">Governo e Assembleia Regional</text>
-    <rect x="218" y="90" width="186" height="74" rx="12" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
-    <text x="311" y="116" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--terracotta)">🏘️ Poder Local</text>
-    <text x="311" y="138" text-anchor="middle" font-size="11" fill="var(--fg)">Municípios e Freguesias</text>
-    <text x="311" y="154" text-anchor="middle" font-size="10" fill="var(--muted)">Câmara Municipal e Junta</text>
-  </svg>`,
-  mundo:`<svg viewBox="0 0 420 170" role="img" aria-label="Portugal nas organizações internacionais">
-    <rect width="420" height="170" rx="16" fill="var(--accent-soft)" opacity=".45"/>
-    <text x="210" y="26" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--accent)">🌐 Portugal no Mundo</text>
-    <g transform="translate(14 40)">
-      <rect width="190" height="52" rx="12" fill="var(--card)" stroke="#1e3c8c" stroke-width="2"/>
-      <text x="95" y="23" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3c8c">🇪🇺 União Europeia (1986)</text>
-      <text x="95" y="41" text-anchor="middle" font-size="10.5" fill="var(--muted)">Fundos comunitários e Euro</text>
-    </g>
-    <g transform="translate(216 40)">
-      <rect width="190" height="52" rx="12" fill="var(--card)" stroke="#2b7bb9" stroke-width="2"/>
-      <text x="95" y="23" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2b7bb9">🕊️ ONU (1945)</text>
-      <text x="95" y="41" text-anchor="middle" font-size="10.5" fill="var(--muted)">Paz, UNESCO, UNICEF, OMS</text>
-    </g>
-    <g transform="translate(14 104)">
-      <rect width="190" height="52" rx="12" fill="var(--card)" stroke="var(--green)" stroke-width="2"/>
-      <text x="95" y="23" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--green)">🗣️ CPLP (1996) e PALOP</text>
-      <text x="95" y="41" text-anchor="middle" font-size="10.5" fill="var(--muted)">Língua portuguesa e cooperação</text>
-    </g>
-    <g transform="translate(216 104)">
-      <rect width="190" height="52" rx="12" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
-      <text x="95" y="23" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--terracotta)">🛡️ NATO (1949)</text>
-      <text x="95" y="41" text-anchor="middle" font-size="10.5" fill="var(--muted)">Aliança militar de defesa</text>
-    </g>
-  </svg>`,
-  campocidade:`<svg viewBox="0 0 420 175" role="img" aria-label="Relação de complementaridade entre campo e cidade">
-    <rect width="420" height="175" rx="16" fill="var(--green-soft)" opacity=".5"/>
-    <rect x="14" y="22" width="154" height="130" rx="14" fill="var(--card)" stroke="var(--green)" stroke-width="2.5"/>
-    <text x="91" y="48" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--green)">🌾 Espaço Rural</text>
-    <text x="91" y="74" text-anchor="middle" font-size="11" fill="var(--fg)">Fornece alimentos</text>
-    <text x="91" y="94" text-anchor="middle" font-size="11" fill="var(--fg)">Natureza e calma</text>
-    <text x="91" y="122" text-anchor="middle" font-size="10" fill="var(--terracotta)">Desafio: despovoamento</text>
-    <text x="91" y="138" text-anchor="middle" font-size="10" fill="var(--muted)">Solução: turismo rural</text>
-    <text x="210" y="76" text-anchor="middle" font-size="22" font-weight="800" fill="var(--accent)">⇄</text>
-    <text x="210" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">Interdependência</text>
-    <rect x="252" y="22" width="154" height="130" rx="14" fill="var(--card)" stroke="var(--accent)" stroke-width="2.5"/>
-    <text x="329" y="48" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--accent)">🏙️ Espaço Urbano</text>
-    <text x="329" y="74" text-anchor="middle" font-size="11" fill="var(--fg)">Indústria e emprego</text>
-    <text x="329" y="94" text-anchor="middle" font-size="11" fill="var(--fg)">Hospitais e escolas</text>
-    <text x="329" y="122" text-anchor="middle" font-size="10" fill="var(--terracotta)">Desafio: trânsito/poluição</text>
-    <text x="329" y="138" text-anchor="middle" font-size="10" fill="var(--muted)">Solução: ETAR e parques</text>
-  </svg>`,
-  patrimonio:`<svg viewBox="0 0 420 175" role="img" aria-label="Tipos de património em Portugal">
-    <rect width="420" height="175" rx="16" fill="var(--yellow-soft)" opacity=".5"/>
-    <text x="210" y="26" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--accent)">🏛️ O Nosso Património a Proteger</text>
-    <g transform="translate(14 42)">
-      <rect width="124" height="116" rx="14" fill="var(--card)" stroke="var(--green)" stroke-width="2"/>
-      <text x="62" y="34" text-anchor="middle" font-size="22">🏞️</text>
-      <text x="62" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="var(--green)">Natural</text>
-      <text x="62" y="80" text-anchor="middle" font-size="10.5" fill="var(--fg)">Peneda-Gerês</text>
-      <text x="62" y="98" text-anchor="middle" font-size="10.5" fill="var(--muted)">Reservas e ODS</text>
-    </g>
-    <g transform="translate(148 42)">
-      <rect width="124" height="116" rx="14" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
-      <text x="62" y="34" text-anchor="middle" font-size="22">🏰</text>
-      <text x="62" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--terracotta)">Cultural Material</text>
-      <text x="62" y="80" text-anchor="middle" font-size="10.5" fill="var(--fg)">Torre de Belém</text>
-      <text x="62" y="98" text-anchor="middle" font-size="10.5" fill="var(--muted)">Monumentos</text>
-    </g>
-    <g transform="translate(282 42)">
-      <rect width="124" height="116" rx="14" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
-      <text x="62" y="34" text-anchor="middle" font-size="22">🎸</text>
-      <text x="62" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent)">Cultural Imaterial</text>
-      <text x="62" y="80" text-anchor="middle" font-size="10.5" fill="var(--fg)">Fado · Cante</text>
-      <text x="62" y="98" text-anchor="middle" font-size="10.5" fill="var(--muted)">UNESCO</text>
-    </g>
-  </svg>`,
-  global:`<svg viewBox="0 0 420 175" role="img" aria-label="Modos de transporte e Aldeia Global">
-    <rect width="420" height="175" rx="16" fill="var(--accent-soft)" opacity=".45"/>
-    <text x="210" y="26" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--accent)">🌐 Transportes, Telecomunicações e Aldeia Global</text>
-    <g transform="translate(14 42)">
-      <rect width="124" height="72" rx="12" fill="var(--card)" stroke="var(--terracotta)" stroke-width="2"/>
-      <text x="62" y="28" text-anchor="middle" font-size="20">🚗🚂</text>
-      <text x="62" y="50" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--terracotta)">Terrestres</text>
-      <text x="62" y="65" text-anchor="middle" font-size="9.5" fill="var(--muted)">Estradas e comboios</text>
-    </g>
-    <g transform="translate(148 42)">
-      <rect width="124" height="72" rx="12" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
-      <text x="62" y="28" text-anchor="middle" font-size="20">🚢</text>
-      <text x="62" y="50" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent)">Aquáticos</text>
-      <text x="62" y="65" text-anchor="middle" font-size="9.5" fill="var(--muted)">Marítimos e fluviais</text>
-    </g>
-    <g transform="translate(282 42)">
-      <rect width="124" height="72" rx="12" fill="var(--card)" stroke="var(--green)" stroke-width="2"/>
-      <text x="62" y="28" text-anchor="middle" font-size="20">✈️</text>
-      <text x="62" y="50" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--green)">Aéreos</text>
-      <text x="62" y="65" text-anchor="middle" font-size="9.5" fill="var(--muted)">Rápidos a longas dist.</text>
-    </g>
-    <rect x="28" y="126" width="364" height="34" rx="17" fill="var(--accent)"/>
-    <text x="210" y="147" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">↓ Distância-tempo e Distância-custo → "Aldeia Global" (Cuidado: fake news!)</text>
-  </svg>`
+  migracoes:`<div class="dg dg-blue" role="img" aria-label="Movimentos migratórios para o Brasil no século XVIII">
+    <div class="dg-flow">
+      <div class="dg-col">
+        <div class="dg-box b-acc"><div class="dg-h c-acc">🇵🇹 Europa</div><div class="dg-m">Colonos e Missionários</div></div>
+        <div class="dg-box b-ter"><div class="dg-h c-ter">🌍 África</div><div class="dg-m">Escravizados (forçado)</div></div>
+      </div>
+      <div class="dg-arr"><span class="dg-arr-desk">➜</span><span class="dg-arr-mob">⬇</span></div>
+      <div class="dg-box b-grn">
+        <div class="dg-h c-grn">🇧🇷 Brasil (séc. XVIII)</div>
+        <div class="dg-p">Engenhos de açúcar e minas</div>
+        <div class="dg-p">Trocas culturais e mestiçagem:</div>
+        <div class="dg-p c-ter">Capoeira · Muqueca · Candomblé</div>
+      </div>
+    </div>
+  </div>`,
+  ordens:`<div class="dg dg-gold" role="img" aria-label="Pirâmide da sociedade de ordens no século XVIII">
+    <div class="dg-pyr">
+      <div class="dg-tier t1">👑 Clero<span>Privilegiados · 0 impostos</span></div>
+      <div class="dg-tier t2">🏰 Nobreza<span>Privilegiados · 0 impostos</span></div>
+      <div class="dg-tier t3">🌾 Povo e Burguesia<span>Não privilegiados · Pagavam impostos</span></div>
+    </div>
+  </div>`,
+  reformas:`<div class="dg dg-blue" role="img" aria-label="Reformas do Marquês de Pombal">
+    <p class="dg-t">Os 3 Pilares das Reformas de Pombal</p>
+    <div class="dg-grid dg-3">
+      <div class="dg-box b-ter"><div class="dg-ic">🏭</div><div class="dg-h c-ter">Economia</div><div class="dg-p">Companhias (Alto Douro) e Manufaturas</div></div>
+      <div class="dg-box b-acc"><div class="dg-ic">⚖️</div><div class="dg-h c-acc">Sociedade</div><div class="dg-p">Promove Burguesia · Expulsa Jesuítas · Fim escravatura*</div></div>
+      <div class="dg-box b-grn"><div class="dg-ic">🎓</div><div class="dg-h c-grn">Ensino</div><div class="dg-p">Escolas menores · Aula do Comércio · Univ. Coimbra</div></div>
+    </div>
+  </div>`,
+  invasoes3:`<div class="dg dg-terra" role="img" aria-label="As três invasões francesas">
+    <p class="dg-t c-ter">As 3 Invasões Francesas (1807–1811)</p>
+    <div class="dg-grid dg-3">
+      <div class="dg-box b-acc"><div class="dg-h c-acc">1.ª (1807–08)</div><div class="dg-p"><b>General Junot</b></div><div class="dg-m">Derrotado em</div><div class="dg-p c-grn">Roliça e Vimeiro</div></div>
+      <div class="dg-box b-gld"><div class="dg-h c-try">2.ª (1809)</div><div class="dg-p"><b>Marechal Soult</b></div><div class="dg-m">Entrada pelo Norte</div><div class="dg-p c-grn">Resistência popular</div></div>
+      <div class="dg-box b-grn"><div class="dg-h c-grn">3.ª (1810–11)</div><div class="dg-p"><b>Marechal Massena</b></div><div class="dg-m">Travado no Buçaco</div><div class="dg-p c-grn">e Torres Vedras</div></div>
+    </div>
+  </div>`,
+  guerracivil:`<div class="dg dg-blue" role="img" aria-label="Guerra Civil entre Liberais e Absolutistas">
+    <div class="dg-vs">
+      <div class="dg-box b-grn"><div class="dg-h c-grn">⚔️ Liberais (D. Pedro)</div><div class="dg-p">Constituição e Liberdade</div><div class="dg-m">Burguesia · Praia da Memória</div></div>
+      <div class="dg-vs-mid">VS</div>
+      <div class="dg-box b-ter"><div class="dg-h c-ter">👑 Absolutistas (D. Miguel)</div><div class="dg-p">Rei com poder absoluto</div><div class="dg-m">Nobreza e Clero</div></div>
+    </div>
+    <div class="dg-pill p-grn">✓ 1834 · Convenção de Évora-Monte: Vitória Liberal!</div>
+  </div>`,
+  soc19:`<div class="dg dg-gold" role="img" aria-label="Mudanças na população e sociedade no século XIX">
+    <div class="dg-box b-grn"><div class="dg-h c-grn">🥗 Alimentação + 💉 Medicina + 🧼 Higiene = ↑ População!</div></div>
+    <div class="dg-grid dg-2 dg-stack">
+      <div class="dg-box b-acc"><div class="dg-h c-acc">🧳 Migrações</div><div class="dg-p">Êxodo rural → Lisboa/Porto</div><div class="dg-p">Emigração → Brasil</div></div>
+      <div class="dg-box b-ter"><div class="dg-h c-ter">🏭 Nova Sociedade</div><div class="dg-p">↑ Burguesia ganha poder</div><div class="dg-p">Nasce o Operariado → Greves</div></div>
+    </div>
+  </div>`,
+  direitos19:`<div class="dg dg-green" role="img" aria-label="Conquistas dos direitos humanos no século XIX">
+    <p class="dg-t c-grn">⚖️ Portugal Pioneiro nos Direitos Humanos</p>
+    <div class="dg-tl">
+      <div class="dg-tl-item"><span class="dg-yr y-acc">1852</span><div class="dg-p"><b>Fim pena de morte</b></div><div class="dg-m">(crimes políticos)</div></div>
+      <div class="dg-tl-item"><span class="dg-yr y-ter">1867</span><div class="dg-p"><b>Fim pena de morte</b></div><div class="dg-m">(crimes civis)</div></div>
+      <div class="dg-tl-item"><span class="dg-yr y-grn">1869</span><div class="dg-p"><b>Fim da escravatura</b></div><div class="dg-m">(todo o Império)</div></div>
+    </div>
+  </div>`,
+  const1911:`<div class="dg dg-blue" role="img" aria-label="Medidas da 1.ª República e Constituição de 1911">
+    <p class="dg-t">📜 Constituição de 1911 · 1.ª República</p>
+    <div class="dg-grid dg-3">
+      <div class="dg-box b-acc"><div class="dg-ic">🏛️</div><div class="dg-h c-acc">Sociais</div><div class="dg-p">Separação Igreja–Estado · Registo civil</div></div>
+      <div class="dg-box b-ter"><div class="dg-ic">⏰</div><div class="dg-h c-ter">Laborais</div><div class="dg-p">8 horas/dia · Descanso semanal · Direito à greve</div></div>
+      <div class="dg-box b-grn"><div class="dg-ic">📚</div><div class="dg-h c-grn">Educativas</div><div class="dg-p">Ensino primário gratuito e obrig. · Univ. Lisboa/Porto</div></div>
+    </div>
+  </div>`,
+  queda1rep:`<div class="dg dg-terra" role="img" aria-label="Causas da queda da 1.ª República">
+    <div class="dg-grid dg-2 dg-stack">
+      <div class="dg-box b-ter"><div class="dg-h c-ter">⚠️ Instabilidade Política</div><div class="dg-p">45 Governos em 16 anos!</div></div>
+      <div class="dg-box b-gld"><div class="dg-h c-try">📉 Crise e 1.ª Guerra</div><div class="dg-p">1914–1918 · Preços altos</div></div>
+    </div>
+    <div class="dg-pill p-acc">→ 28 de Maio de 1926: Golpe Militar (Gomes da Costa)</div>
+  </div>`,
+  oposicao:`<div class="dg dg-blue" role="img" aria-label="Oposição ao Estado Novo e Guerra Colonial">
+    <div class="dg-grid dg-2 dg-stack">
+      <div class="dg-box b-acc">
+        <div class="dg-h c-acc">✊ Oposição</div>
+        <div class="dg-p">PCP, MUD e estudantes</div>
+        <div class="dg-p">Artistas (Zeca Afonso)</div>
+        <div class="dg-p c-ter">1958: Humberto Delgado</div>
+        <div class="dg-m">(eleições fraudulentas)</div>
+      </div>
+      <div class="dg-box b-ter">
+        <div class="dg-h c-ter">🌍 Guerra Colonial</div>
+        <div class="dg-p"><b>1961 · Angola</b></div>
+        <div class="dg-p"><b>1963 · Guiné-Bissau</b></div>
+        <div class="dg-p"><b>1964 · Moçambique</b></div>
+        <div class="dg-m">1968: Marcello Caetano</div>
+      </div>
+    </div>
+  </div>`,
+  poderes76:`<div class="dg dg-green" role="img" aria-label="Organização dos poderes na Constituição de 1976">
+    <div class="dg-box b-acc">
+      <div class="dg-h c-acc">🏛️ Poder Central (Todo o país)</div>
+      <div class="dg-p">Presidente (Moderador) · Assembleia (Legislativo) · Governo (Executivo) · Tribunais (Judicial)</div>
+    </div>
+    <div class="dg-grid dg-2 dg-stack">
+      <div class="dg-box b-grn"><div class="dg-h c-grn">🏝️ Poder Regional</div><div class="dg-p">Açores e Madeira</div><div class="dg-m">Governo e Assembleia Regional</div></div>
+      <div class="dg-box b-ter"><div class="dg-h c-ter">🏘️ Poder Local</div><div class="dg-p">Municípios e Freguesias</div><div class="dg-m">Câmara Municipal e Junta</div></div>
+    </div>
+  </div>`,
+  mundo:`<div class="dg dg-blue" role="img" aria-label="Portugal nas organizações internacionais">
+    <p class="dg-t">🌐 Portugal no Mundo</p>
+    <div class="dg-grid dg-2 dg-stack">
+      <div class="dg-box b-eu"><div class="dg-h c-eu">🇪🇺 União Europeia (1986)</div><div class="dg-m">Fundos comunitários e Euro</div></div>
+      <div class="dg-box b-un"><div class="dg-h c-un">🕊️ ONU (1945)</div><div class="dg-m">Paz, UNESCO, UNICEF, OMS</div></div>
+      <div class="dg-box b-grn"><div class="dg-h c-grn">🗣️ CPLP (1996) e PALOP</div><div class="dg-m">Língua portuguesa e cooperação</div></div>
+      <div class="dg-box b-ter"><div class="dg-h c-ter">🛡️ NATO (1949)</div><div class="dg-m">Aliança militar de defesa</div></div>
+    </div>
+  </div>`,
+  campocidade:`<div class="dg dg-green" role="img" aria-label="Relação de complementaridade entre campo e cidade">
+    <div class="dg-vs">
+      <div class="dg-box b-grn">
+        <div class="dg-h c-grn">🌾 Espaço Rural</div>
+        <div class="dg-p">Fornece alimentos · Natureza e calma</div>
+        <div class="dg-p c-ter">Desafio: despovoamento</div>
+        <div class="dg-m">Solução: turismo rural</div>
+      </div>
+      <div class="dg-vs-mid">⇄<small>Interdependência</small></div>
+      <div class="dg-box b-acc">
+        <div class="dg-h c-acc">🏙️ Espaço Urbano</div>
+        <div class="dg-p">Indústria e emprego · Hospitais e escolas</div>
+        <div class="dg-p c-ter">Desafio: trânsito/poluição</div>
+        <div class="dg-m">Solução: ETAR e parques</div>
+      </div>
+    </div>
+  </div>`,
+  patrimonio:`<div class="dg dg-gold" role="img" aria-label="Tipos de património em Portugal">
+    <p class="dg-t">🏛️ O Nosso Património a Proteger</p>
+    <div class="dg-grid dg-3">
+      <div class="dg-box b-grn"><div class="dg-ic">🏞️</div><div class="dg-h c-grn">Natural</div><div class="dg-p">Peneda-Gerês</div><div class="dg-m">Reservas e ODS</div></div>
+      <div class="dg-box b-ter"><div class="dg-ic">🏰</div><div class="dg-h c-ter">Cultural Material</div><div class="dg-p">Torre de Belém</div><div class="dg-m">Monumentos</div></div>
+      <div class="dg-box b-acc"><div class="dg-ic">🎸</div><div class="dg-h c-acc">Cultural Imaterial</div><div class="dg-p">Fado · Cante</div><div class="dg-m">UNESCO</div></div>
+    </div>
+  </div>`,
+  global:`<div class="dg dg-blue" role="img" aria-label="Modos de transporte e Aldeia Global">
+    <p class="dg-t">🌐 Transportes, Telecomunicações e Aldeia Global</p>
+    <div class="dg-grid dg-3">
+      <div class="dg-box b-ter"><div class="dg-ic">🚗🚂</div><div class="dg-h c-ter">Terrestres</div><div class="dg-m">Estradas e comboios</div></div>
+      <div class="dg-box b-acc"><div class="dg-ic">🚢</div><div class="dg-h c-acc">Aquáticos</div><div class="dg-m">Marítimos e fluviais</div></div>
+      <div class="dg-box b-grn"><div class="dg-ic">✈️</div><div class="dg-h c-grn">Aéreos</div><div class="dg-m">Rápidos a longas dist.</div></div>
+    </div>
+    <div class="dg-pill p-acc">↓ Distância-tempo e Distância-custo → "Aldeia Global" (Cuidado: fake news!)</div>
+  </div>`
 };
 
 
