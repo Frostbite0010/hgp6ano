@@ -792,6 +792,91 @@ button.big:disabled{background:var(--line);color:var(--fg);box-shadow:none;opaci
 /* Bonus Question styling */
 .bonuscard{border:3px solid var(--gold);background:linear-gradient(180deg,var(--yellow-soft) 0%,var(--card) 26%)}
 .bonusbadge{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#2b1e00;font-family:var(--display);font-weight:800;font-size:.86rem;padding:4px 12px;border-radius:999px;letter-spacing:.02em}
+
+/* ====== 6 Creative 3D & Living Animations (100% Offline, toggleable via data-fx="off") ====== */
+/* 1. Living Luso/Lusa Mascot */
+@keyframes tailwag{0%,100%{transform:rotate(0deg)}50%{transform:rotate(9deg)}}
+@keyframes foxbreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+@keyframes foxblink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes foxthink{0%,100%{transform:rotate(0deg)}45%,55%{transform:rotate(-6deg)}}
+@keyframes sparkpop{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}
+.pip .fx-tail{transform-origin:46px 52px;animation:tailwag 2.6s ease-in-out infinite}
+.pip .fx-body,.pip .fx-head{animation:foxbreathe 3.4s ease-in-out infinite}
+.pip .fx-eyes{transform-origin:33px 30px;animation:foxblink 4.8s ease-in-out infinite}
+.pip.mood-think .fx-head{transform-origin:33px 40px;animation:foxthink 3.2s ease-in-out infinite}
+.pip .fx-sparks{transform-origin:33px 14px;animation:sparkpop 1.5s ease-in-out infinite}
+
+/* 2. 3D Holographic Collectible Cards */
+.holowrap{perspective:900px;padding:6px}
+.ccard{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .16s ease-out,box-shadow .2s}
+.ccard.big{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 14px 28px rgba(20,54,86,.22)}
+.ccard.r2::after,.ccard.r3::after{
+  content:""; position:absolute; inset:-20%; pointer-events:none;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,35%), rgba(255,255,255,.55) 0%, rgba(255,215,100,.22) 28%, transparent 62%);
+  mix-blend-mode:overlay; transition:opacity .2s;
+}
+.ccard.r3::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(125deg,transparent 20%,rgba(255,215,0,.35) 38%,rgba(120,220,255,.32) 50%,rgba(255,130,220,.32) 62%,transparent 80%);
+  background-size:220% 220%; animation:holoshine 3.6s ease-in-out infinite;
+}
+@keyframes holoshine{0%{background-position:0% 0%}50%{background-position:100% 100%}100%{background-position:0% 0%}}
+@keyframes cardflip3d{0%{opacity:0;transform:perspective(700px) rotateY(180deg) scale(.85)}100%{opacity:1;transform:perspective(700px) rotateY(0deg) scale(1)}}
+.cbtn.flip{animation:cardflip3d .65s cubic-bezier(.22,1,.36,1) both}
+
+/* 3. Coin-Fly Burst & Staggered Star Pop */
+.coinburst{position:fixed;left:50%;top:55%;pointer-events:none;z-index:999}
+.fcoin{position:absolute;left:-15px;top:-15px;animation:coinfly 1.1s cubic-bezier(.2,.8,.25,1) forwards}
+@keyframes coinfly{
+  0%{opacity:0;transform:translate(0,0) scale(.5) rotateY(0deg)}
+  18%{opacity:1;transform:translate(calc(var(--dx)*.35),calc(var(--dy)*.4)) scale(1.1) rotateY(180deg)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.85) rotateY(720deg)}
+}
+@keyframes starpop{0%{transform:scale(0) rotate(-35deg);opacity:0}65%{transform:scale(1.28) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0deg);opacity:1}}
+.result .stars svg{animation:starpop .55s cubic-bezier(.22,1.25,.36,1) both}
+.result .stars svg:nth-child(2){animation-delay:.16s}
+.result .stars svg:nth-child(3){animation-delay:.32s}
+
+/* 4. 3D-Tilt Portugal Map, Pulsing Beacon & Animated Compass */
+.mapwrap{perspective:900px;padding:6px 0}
+.ptmap{transform:rotateX(7deg);transition:transform .35s ease;box-shadow:0 12px 24px rgba(20,54,86,.16);border-radius:18px}
+.ptmap:hover{transform:rotateX(2deg) scale(1.01)}
+.cneedle{transition:transform .55s cubic-bezier(.22,1.2,.36,1)}
+@keyframes mping{0%{r:10;opacity:.9}100%{r:22;opacity:0}}
+.mping{animation:mping 1.6s ease-out infinite}
+
+/* 5. 3D Flip Flashcards (Palavras-chave) */
+.f3d{width:100%;perspective:1000px;cursor:pointer}
+.f3d-inner{position:relative;width:100%;min-height:190px;transform-style:preserve-3d;transition:transform .58s cubic-bezier(.22,1.08,.36,1)}
+.f3d.flipped .f3d-inner{transform:rotateY(180deg)}
+.f3d-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:20px;border:2px solid var(--line);padding:20px 18px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;
+  box-shadow:0 6px 16px rgba(20,54,86,.08);
+}
+.f3d-front{background:linear-gradient(155deg,var(--card) 65%,var(--accent-soft))}
+.f3d-back{background:linear-gradient(155deg,var(--card) 65%,var(--yellow-soft));transform:rotateY(180deg)}
+.f3d-tag{font-size:.74rem;font-weight:800;letter-spacing:.06em;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px}
+.f3d-back .f3d-tag{color:var(--try);background:var(--yellow-soft)}
+.f3d-hint{font-size:.82rem;color:var(--muted);margin-top:6px}
+
+/* 6. 3D Explorer Room Ambient Life */
+.rprev{perspective:900px}
+.room3d{border-radius:18px;box-shadow:0 12px 24px rgba(20,54,86,.18);transform:rotateX(3deg);transition:transform .3s ease}
+.room3d:hover{transform:rotateX(0deg)}
+@keyframes clouddrift{0%{transform:translateX(-18px)}50%{transform:translateX(16px)}100%{transform:translateX(-18px)}}
+.rcloud{animation:clouddrift 14s ease-in-out infinite}
+.rcloud.slow{animation-duration:21s}
+
+/* Respect user toggle & OS reduced-motion preference */
+:root[data-fx="off"] .pip *, :root[data-fx="off"] .mping, :root[data-fx="off"] .rcloud,
+:root[data-fx="off"] .ccard.r3::before, :root[data-fx="off"] .result .stars svg {animation:none!important}
+:root[data-fx="off"] .ptmap, :root[data-fx="off"] .room3d, :root[data-fx="off"] .ccard.big {transform:none!important}
+@media (prefers-reduced-motion:reduce){
+  .pip *,.mping,.rcloud,.ccard.r3::before,.result .stars svg,.cbtn.flip,.fcoin{animation:none!important}
+  .ptmap,.room3d,.ccard.big{transform:none!important}
+}
 </style>
 
 </head>
@@ -1892,27 +1977,33 @@ const LESSONS = {
 };
 
 
-/* Mascote Lupi (raposa exploradora), Guarda-roupa, Quarto, 24 Cartas de Portugal e 24 Medalhas */
+/* Mascote Luso/Lusa (raposa exploradora animada), Guarda-roupa, Quarto, 24 Cartas de Portugal e 24 Medalhas */
 function pip(mood='hi',size=72,wear=WR.wear,boy=pipBoy){
   const it=sl=>{const x=wear&&wear[sl]&&WITEM[wear[sl]];return x&&x.slot===sl?x.svg:''},hat=it('head');
   const eyes=mood==='happy'
-    ?`<path d="M21 30q4-5 8 0M37 30q4-5 8 0" stroke="${C.dk}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`
-    :`<circle cx="24" cy="30" r="6.5" fill="${C.wh}"/><circle cx="42" cy="30" r="6.5" fill="${C.wh}"/><circle cx="${mood==='think'?25.5:24.5}" cy="${mood==='think'?28:30.5}" r="3.6" fill="${C.dk}"/><circle cx="${mood==='think'?43.5:42.5}" cy="${mood==='think'?28:30.5}" r="3.6" fill="${C.dk}"/><circle cx="26" cy="29" r="1.2" fill="${C.wh}"/><circle cx="44" cy="29" r="1.2" fill="${C.wh}"/>`;
-  return `<svg class="pip" viewBox="0 ${hat?-14:0} 66 ${hat?84:70}" width="${size}" height="${Math.round(size*(hat?84:70)/66)}" aria-hidden="true">
+    ?`<g class="fx-eyes"><path d="M21 30q4-5 8 0M37 30q4-5 8 0" stroke="${C.dk}" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>`
+    :`<g class="fx-eyes"><circle cx="24" cy="30" r="6.5" fill="${C.wh}"/><circle cx="42" cy="30" r="6.5" fill="${C.wh}"/><circle cx="${mood==='think'?25.5:24.5}" cy="${mood==='think'?28:30.5}" r="3.6" fill="${C.dk}"/><circle cx="${mood==='think'?43.5:42.5}" cy="${mood==='think'?28:30.5}" r="3.6" fill="${C.dk}"/><circle cx="26" cy="29" r="1.2" fill="${C.wh}"/><circle cx="44" cy="29" r="1.2" fill="${C.wh}"/></g>`;
+  const sparkles=mood==='happy'?`<g class="fx-sparks"><path d="M6 10l1.5 3.5L11 15l-3.5 1.5L6 20l-1.5-3.5L1 15l3.5-1.5z" fill="${C.yel}"/><path d="M59 8l1.2 2.8L63 12l-2.8 1.2L59 16l-1.2-2.8L55 12l2.8-1.2z" fill="#ff9f43"/></g>`:'';
+  return `<svg class="pip mood-${mood}" viewBox="0 ${hat?-14:0} 66 ${hat?84:70}" width="${size}" height="${Math.round(size*(hat?84:70)/66)}" aria-hidden="true">
+   ${sparkles}
    ${it('back')}
-   <path d="M46 58Q65 56 61 36Q57 46 46 49Z" fill="#e67e30"/>
-   <path d="M61 36Q63 42 59.5 46Q57 43 58 39Z" fill="#fff"/>
-   <ellipse cx="33" cy="52" rx="18" ry="16" fill="#e67e30"/>
-   <ellipse cx="33" cy="55" rx="11" ry="11" fill="#fff3e6"/>
-   <path d="M11 24L15 5L27 16Q33 14 39 16L51 5L55 24Q55 41 33 46Q11 41 11 24Z" fill="#e67e30"/>
-   <path d="M15.5 10L18 19L23 15.5Z" fill="#ffd2b0"/><path d="M50.5 10L48 19L43 15.5Z" fill="#ffd2b0"/>
-   <path d="M14 31Q33 27 52 31Q47 44 33 46Q19 44 14 31Z" fill="#fff3e6"/>
-   ${eyes}
-   ${boy===false?(mood==='happy'?`<path d="M19 29.5l-4-2.5M47 29.5l4-2.5" stroke="${C.dk}" stroke-width="2.2" stroke-linecap="round"/>`:`<path d="M17.5 27.5l-4-2M19 24.5l-3-3M48.5 27.5l4-2M47 24.5l3-3" stroke="${C.dk}" stroke-width="2.2" stroke-linecap="round"/>`):''}
-   <ellipse cx="33" cy="36" rx="3.4" ry="2.4" fill="${C.dk}"/>
-   <path d="M29.5 40q3.5 3 7 0" stroke="${C.dk}" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <g class="fx-tail"><path d="M46 58Q65 56 61 36Q57 46 46 49Z" fill="#e67e30"/><path d="M61 36Q63 42 59.5 46Q57 43 58 39Z" fill="#fff"/></g>
+   <g class="fx-body">
+     <ellipse cx="33" cy="52" rx="18" ry="16" fill="#e67e30"/>
+     <ellipse cx="33" cy="55" rx="11" ry="11" fill="#fff3e6"/>
+   </g>
+   <g class="fx-head">
+     <path d="M11 24L15 5L27 16Q33 14 39 16L51 5L55 24Q55 41 33 46Q11 41 11 24Z" fill="#e67e30"/>
+     <path d="M15.5 10L18 19L23 15.5Z" fill="#ffd2b0"/><path d="M50.5 10L48 19L43 15.5Z" fill="#ffd2b0"/>
+     <path d="M14 31Q33 27 52 31Q47 44 33 46Q19 44 14 31Z" fill="#fff3e6"/>
+     ${eyes}
+     ${boy===false?(mood==='happy'?`<path d="M19 29.5l-4-2.5M47 29.5l4-2.5" stroke="${C.dk}" stroke-width="2.2" stroke-linecap="round"/>`:`<path d="M17.5 27.5l-4-2M19 24.5l-3-3M48.5 27.5l4-2M47 24.5l3-3" stroke="${C.dk}" stroke-width="2.2" stroke-linecap="round"/>`):''}
+     <ellipse cx="33" cy="36" rx="3.4" ry="2.4" fill="${C.dk}"/>
+     <path d="M29.5 40q3.5 3 7 0" stroke="${C.dk}" stroke-width="2" fill="none" stroke-linecap="round"/>
+     ${it('face')}${hat}
+   </g>
    <ellipse cx="25" cy="67" rx="5.5" ry="2.6" fill="#8a4b22"/><ellipse cx="41" cy="67" rx="5.5" ry="2.6" fill="#8a4b22"/>
-   ${it('neck')}${it('face')}${hat}
+   ${it('neck')}
   </svg>`;
 }
 
@@ -2199,11 +2290,14 @@ const MAP_SPOTS = [
 ];
 
 function mapSvg(activeId,quizMode=false){
+  const act=MAP_SPOTS.find(x=>x.id===activeId)||MAP_SPOTS[4];
+  const ang=Math.round(Math.atan2(act.y-42,act.x-226)*180/Math.PI+90);
   return `<svg class="ptmap" viewBox="0 0 260 310" role="img" aria-label="Mapa interativo de Portugal">
+    <defs><filter id="mapsh" x="-10%" y="-10%" width="125%" height="125%"><feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#143656" flood-opacity=".22"/></filter></defs>
     <rect width="260" height="310" rx="18" fill="var(--accent-soft)" opacity=".55"/>
-    <!-- Continente simplificado -->
+    <!-- Continente 3D elevado -->
     <path d="M116 24 L170 28 L194 46 L186 88 L196 128 L178 158 L192 204 L182 262 L166 286 L122 288 L112 270 L124 238 L94 206 L86 178 L108 134 L106 86 L112 48 Z"
-      fill="var(--card)" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
+      fill="var(--card)" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" filter="url(#mapsh)"/>
     <!-- Caixa Açores -->
     <rect x="10" y="92" width="60" height="62" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 3"/>
     <circle cx="26" cy="116" r="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
@@ -2212,17 +2306,22 @@ function mapSvg(activeId,quizMode=false){
     <!-- Caixa Madeira -->
     <rect x="10" y="192" width="60" height="62" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 3"/>
     <ellipse cx="40" cy="220" rx="12" ry="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
-    <!-- Rosa dos Ventos -->
-    <g transform="translate(226 42)" opacity=".65">
-      <circle r="15" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
-      <path d="M0 -13 L3 -3 L13 0 L3 3 L0 13 L-3 3 L-13 0 L-3 -3 Z" fill="var(--accent)"/>
-      <text y="-18" text-anchor="middle" font-size="9" font-weight="800" fill="var(--accent)">N</text>
+    <!-- Bússola animada que aponta para o local selecionado -->
+    <g transform="translate(226 42)">
+      <circle r="17" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+      <g class="cneedle" style="transform:rotate(${ang}deg)">
+        <path d="M0 -13 L3.5 0 L0 3 L-3.5 0 Z" fill="var(--terracotta)"/>
+        <path d="M0 13 L3.5 0 L0 -3 L-3.5 0 Z" fill="var(--accent)"/>
+      </g>
+      <circle r="2.2" fill="var(--gold)"/>
+      <text y="-21" text-anchor="middle" font-size="9" font-weight="800" fill="var(--accent)">N</text>
     </g>
-    <!-- Pins -->
+    <!-- Pins com ondas pulsantes -->
     ${MAP_SPOTS.map(p=>{
       const on=p.id===activeId;
       return `<g class="mpin ${on?'on':''}" data-p="${p.id}" tabindex="0" role="button" aria-label="${p.name}">
-        <circle cx="${p.x}" cy="${p.y}" r="${on?13:9}" fill="${on?'var(--terracotta)':'var(--accent)'}" stroke="#fff" stroke-width="2.5"/>
+        ${on?`<circle class="mping" cx="${p.x}" cy="${p.y}" r="14" fill="none" stroke="var(--terracotta)" stroke-width="2.5"/>`:''}
+        <circle cx="${p.x}" cy="${p.y}" r="${on?12:8.5}" fill="${on?'var(--terracotta)':'var(--accent)'}" stroke="#fff" stroke-width="2.5"/>
         ${!quizMode?`<text x="${p.x+(p.x<80?0:14)}" y="${p.y+(p.x<80?24:4)}" text-anchor="${p.x<80?'middle':'start'}" font-size="11" font-weight="700" fill="var(--fg)">${p.name}</text>`:''}
       </g>`;
     }).join('')}
@@ -2516,7 +2615,25 @@ let pipBoy=store.get('pipboy',null);
 const PG={get a(){return pipBoy?'o':'a'},get A(){return pipBoy?'O':'A'},get da(){return pipBoy?'do':'da'},get n(){return pipBoy?'Luso':'Lusa'}};
 const setPipBoy=b=>{pipBoy=b;store.set('pipboy',b)};
 const saveWR=()=>store.set('wardrobe',WR);
-const addCoins=n=>{coins=Math.max(0,coins+n);store.set('coins',coins)};
+let extraFx=store.get('extrafx',true);
+function applyFx(on){extraFx=on;store.set('extrafx',on);document.documentElement.setAttribute('data-fx',on?'on':'off')}
+applyFx(extraFx);
+function burstCoins(n){
+  if(!extraFx||n<=0||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const count=Math.min(n,8),wrap=document.createElement('div');
+  wrap.className='coinburst';wrap.setAttribute('aria-hidden','true');
+  for(let i=0;i<count;i++){
+    const sp=document.createElement('span');
+    sp.className='fcoin';
+    sp.style.setProperty('--dx',((i-(count-1)/2)*34+(Math.random()*16-8)).toFixed(0)+'px');
+    sp.style.setProperty('--dy',(-120-Math.random()*90).toFixed(0)+'px');
+    sp.style.animationDelay=(i*0.07)+'s';
+    sp.innerHTML=coinSvg(30);
+    wrap.appendChild(sp);
+  }
+  document.body.appendChild(wrap);setTimeout(()=>wrap.remove(),1500);
+}
+const addCoins=n=>{coins=Math.max(0,coins+n);store.set('coins',coins);if(n>0)burstCoins(n)};
 const coinSvg=(s=22)=>`<svg viewBox="0 0 32 32" width="${s}" height="${s}" aria-hidden="true" style="flex:0 0 auto"><circle cx="16" cy="16" r="14" fill="${C.yel}" stroke="#c98a00" stroke-width="2.5"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#ffe08a" stroke-width="2"/><path d="${starPath(16,16,5,2.2)}" fill="#c98a00"/></svg>`;
 const coinChip=()=>`<span class="coinchip" aria-label="${coins} moedas">${coinSvg(24)}<b>${coins}</b></span>`;
 
@@ -2779,6 +2896,7 @@ function home(){
       <label class="toggle"><input type="checkbox" id="snd" ${soundOn?'checked':''}> Som quando acertas</label>
       <label class="toggle"><input type="checkbox" id="ard" ${autoRead?'checked':''}> Ler perguntas automaticamente</label>
       <label class="toggle"><input type="checkbox" id="apt" ${alwaysPt?'checked':''}> Dicas sempre abertas</label>
+      <label class="toggle"><input type="checkbox" id="afx" ${extraFx?'checked':''}> ✨ Animações e efeitos 3D</label>
     </div>
   </details>
   <div class="footrow" style="justify-content:center">
@@ -2799,6 +2917,7 @@ function home(){
   $('#snd').onchange=e=>{soundOn=e.target.checked;store.set('quizsound',soundOn)};
   $('#ard').onchange=e=>{autoRead=e.target.checked;store.set('autoread',autoRead)};
   $('#apt').onchange=e=>{alwaysPt=e.target.checked;store.set('alwayspt',alwaysPt)};
+  $('#afx').onchange=e=>{applyFx(e.target.checked)};
   $('#par').onclick=parentGate;
   const pc=$('#pipch');if(pc)pc.onclick=startChallenges;
   $('#ward').onclick=$('#hcoin').onclick=()=>wardrobe(home);
@@ -3567,9 +3686,22 @@ function vocabRound(){
     app.innerHTML=`
     <div class="top"><button class="back" id="bk">← Sair</button><div class="qprog"><div class="qprogbar"><div class="qprogfill" style="width:${Math.round(((i+1)/ws.length)*100)}%"></div></div><span class="qprognum">${i+1}/${ws.length}</span></div></div>
     <div class="card pop vcard">
-      <p class="sub">Parte ${ci+1} de ${chunks.length} · Termo ${i+1} de ${ws.length}</p>
-      <div class="vword"><span>${esc(w.en)}</span><div class="spbar">${speedBtnHtml()}<button class="say" id="sp" aria-label="Ouvir">${SPK}</button></div></div>
-      <p class="vpt">${esc(w.pt)}</p>
+      <div class="qrow" style="width:100%;align-items:center;justify-content:space-between"><p class="sub">Parte ${ci+1} de ${chunks.length} · Termo ${i+1} de ${ws.length}</p>${speedBtnHtml()}</div>
+      <div class="f3d" id="f3d" role="button" tabindex="0" aria-label="Tocar para virar o cartão">
+        <div class="f3d-inner">
+          <div class="f3d-face f3d-front">
+            <span class="f3d-tag">TERMO DE HGP</span>
+            <div class="vword"><span>${esc(w.en)}</span><button type="button" class="say" id="sp" aria-label="Ouvir">${SPK}</button></div>
+            <span class="f3d-hint">Toca no cartão para virar e ver o significado ↻</span>
+          </div>
+          <div class="f3d-face f3d-back">
+            <span class="f3d-tag">SIGNIFICADO</span>
+            <b style="font-size:1.15rem;color:var(--accent)">${esc(w.en)}</b>
+            <p class="vpt" style="margin:6px 0 0">${esc(w.pt)}</p>
+            <button type="button" class="say" id="sp2" aria-label="Ouvir significado" style="margin-top:8px">${SPK}</button>
+          </div>
+        </div>
+      </div>
       ${recBarHtml('Dizer o termo em voz alta')}
       <div class="row" style="width:100%">
         <button class="big" id="nx">${i<ws.length-1?'Próximo termo':'Praticar estes '+ws.length+'!'}</button>
@@ -3578,7 +3710,12 @@ function vocabRound(){
     </div>`;
     $('#bk').onclick=()=>{stopRec();stopSpeak();unitMenu(u.id)};
     bindSpeedBtn();bindRecorder('Dizer o termo em voz alta');
-    $('#sp').onclick=()=>speak(w.en+'. '+w.pt);
+    const f3d=$('#f3d');
+    const flip=()=>{f3d.classList.toggle('flipped');if(soundOn)chime(true)};
+    f3d.onclick=flip;
+    f3d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+    $('#sp').onclick=e=>{e.stopPropagation();speak(w.en)};
+    $('#sp2').onclick=e=>{e.stopPropagation();speak(w.en+'. '+w.pt)};
     if(autoRead)setTimeout(()=>speak(w.en+'. '+w.pt),300);
     $('#nx').onclick=()=>{stopRec();if(i<ws.length-1){i++;card()}else{S.mode='vocab_chunk';S.list=vocabQs(ws,pool,u);quizStart()}};
     const sk=$('#skip');if(sk)sk.onclick=()=>{stopRec();S.mode='unit';S.list=vocabQs(chunks.flat(),pool,u);quizStart()};
@@ -3646,12 +3783,28 @@ function roomSvg(extra){
   const back=show.filter(i=>i.z<45),front=show.filter(i=>i.z>=45);
   let p=pip('happy',82);const tall=p.includes('viewBox="0 -14');
   p=p.replace('<svg class="pip"',`<svg x="160" y="${tall?128:145}"`);
-  return `<svg class="roomsvg" viewBox="0 0 400 250" role="img" aria-label="O quarto ${PG.da} ${PG.n}">
-   <rect width="400" height="182" fill="#fbeedd"/><rect y="176" width="400" height="8" fill="#e8d2b4"/>
-   <rect y="182" width="400" height="68" fill="#d9a46c"/><path d="M0 204h400M0 228h400M60 182l-8 68M150 182l-4 68M250 182l4 68M340 182l8 68" stroke="#c48d55" stroke-width="2"/>
-   <rect x="160" y="28" width="80" height="78" rx="4" fill="#bfe3ff" stroke="#fff" stroke-width="5"/><path d="M200 28v78M160 67h80" stroke="#fff" stroke-width="4"/><circle cx="222" cy="46" r="8" fill="#fff6c9"/>
+  return `<svg class="roomsvg room3d" viewBox="0 0 400 250" role="img" aria-label="O quarto ${PG.da} ${PG.n}">
+   <defs>
+     <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f0dcc2"/><stop offset="100%" stop-color="#fbeedd"/></linearGradient>
+     <linearGradient id="floor3d" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d9a46c"/><stop offset="100%" stop-color="#c3874c"/></linearGradient>
+     <clipPath id="winclip"><rect x="162" y="30" width="76" height="74" rx="3"/></clipPath>
+   </defs>
+   <rect width="400" height="182" fill="url(#wallL)"/>
+   <polygon points="0,0 56,20 56,182 0,210" fill="#e9d2b5" opacity=".55"/>
+   <polygon points="400,0 344,20 344,182 400,210" fill="#e9d2b5" opacity=".45"/>
+   <rect y="176" width="400" height="8" fill="#dfc4a0"/>
+   <rect y="182" width="400" height="68" fill="url(#floor3d)"/><path d="M0 204h400M0 228h400M60 182l-12 68M150 182l-6 68M250 182l6 68M340 182l12 68" stroke="#b57d45" stroke-width="2" opacity=".6"/>
+   <rect x="160" y="28" width="80" height="78" rx="4" fill="#9fd6ff" stroke="#fff" stroke-width="5"/>
+   <g clip-path="url(#winclip)">
+     <circle cx="222" cy="46" r="9" fill="#fff6c9"/>
+     <g class="rcloud"><ellipse cx="182" cy="54" rx="14" ry="6" fill="#fff" opacity=".88"/><ellipse cx="192" cy="52" rx="10" ry="5" fill="#fff" opacity=".88"/></g>
+     <g class="rcloud slow"><ellipse cx="212" cy="78" rx="12" ry="5" fill="#fff" opacity=".75"/></g>
+   </g>
+   <path d="M200 28v78M160 67h80" stroke="#fff" stroke-width="4"/>
    ${show.some(i=>i.id==='fishtank')&&!show.some(i=>i.id==='bookcase')?'<rect x="12" y="101" width="70" height="6" rx="2" fill="#a8703a"/>':''}
-   ${back.map(place).join('')}${p}${front.map(place).join('')}
+   ${back.map(place).join('')}
+   <ellipse cx="201" cy="218" rx="34" ry="8" fill="#6b4520" opacity=".24"/>
+   ${p}${front.map(place).join('')}
   </svg>`;
 }
 function roomScreen(back=home,pre=null){
@@ -3744,15 +3897,32 @@ function cardsScreen(back=home){
     setTimeout(checkBadges,500);top0();
   }
 }
+function bindCardTilt(el){
+  if(!el||!extraFx||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const move=e=>{
+    const r=el.getBoundingClientRect(),pt=e.touches?e.touches[0]:e;
+    const x=(pt.clientX-r.left)/r.width,y=(pt.clientY-r.top)/r.height;
+    el.style.setProperty('--rx',((0.5-y)*18).toFixed(1)+'deg');
+    el.style.setProperty('--ry',((x-0.5)*22).toFixed(1)+'deg');
+    el.style.setProperty('--mx',(x*100).toFixed(0)+'%');
+    el.style.setProperty('--my',(y*100).toFixed(0)+'%');
+  };
+  const reset=()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')};
+  el.addEventListener('pointermove',move);
+  el.addEventListener('pointerleave',reset);
+  el.addEventListener('touchmove',move,{passive:true});
+  el.addEventListener('touchend',reset);
+}
 function cardView(id,back){
   const c=CARD[id];
   app.innerHTML=`
   <button class="back" id="bk" style="align-self:flex-start">← Voltar</button>
   <div class="card pop" style="align-items:center;text-align:center">
-    ${cardHtml(c,true)}
-    <p class="sub" style="margin:0">${esc(c.p)}</p>
+    <div class="holowrap">${cardHtml(c,true)}</div>
+    <p class="sub" style="margin:0">${esc(c.p)} · Inclina a carta com o dedo ou rato!</p>
     <div class="qrow" style="width:100%"><p class="cfact">${esc(c.f)}</p><button class="say" id="sp" aria-label="Ouvir">${SPK}</button></div>
   </div>`;
+  bindCardTilt(app.querySelector('.ccard.big'));
   $('#bk').onclick=()=>{stopSpeak();back()};
   $('#sp').onclick=()=>speak(c.en+'. '+c.f);
   if(soundOn)setTimeout(()=>speak(c.en+'. '+c.f),300);

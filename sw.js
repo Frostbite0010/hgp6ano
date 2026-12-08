@@ -1,5 +1,5 @@
 // Offline cache. Change VERSION whenever index.html changes so tablets pick up the update.
-const VERSION = 'hgp6-v5';
+const VERSION = 'hgp6-v6';
 const FILES = [
   './',
   './index.html',
