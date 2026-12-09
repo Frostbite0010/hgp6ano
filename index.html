@@ -808,6 +808,10 @@ body.tour-open{padding-bottom:300px}
 }
 .tour-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tour-body{display:flex;align-items:center;gap:14px}
+.tour-name{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.tour-name label{font-size:.86rem;font-weight:700;color:var(--accent)}
+.tour-name input{width:100%;box-sizing:border-box;padding:10px 13px;border-radius:13px;border:2px solid var(--accent);background:var(--bg);color:var(--fg);font:inherit;font-size:.98rem;font-weight:600;outline:none}
+.tour-name input:focus{box-shadow:0 0 0 3px var(--accent-soft)}
 .tour-nav{display:flex;gap:10px;justify-content:flex-end}
 .tour-nav button{flex:1}
 
@@ -864,6 +868,8 @@ body.tour-open{padding-bottom:300px}
   .tour-body .say{flex:0 0 34px!important;width:34px!important;height:34px!important}
   .tour-body b{font-size:.96rem!important}
   .tour-body p{font-size:.8rem!important;line-height:1.3!important;margin-top:2px!important}
+  .tour-name{margin-top:4px;gap:3px}
+  .tour-name input{padding:6px 10px;font-size:.86rem}
   .tour-nav{gap:8px}
   .tour-nav button{padding:6px 12px!important;font-size:.84rem!important}
   .ptmap{max-height:66vh;width:auto}
@@ -2411,7 +2417,7 @@ function beforeAfterGame(back=home){
     <div class="card result pop">
       ${pip(score>=3?'happy':'hi',110)}
       <p class="sub">Máquina do Tempo</p>
-      <h2>${score>=4?'Viajante Mestre!':'Bom treino no tempo!'}</h2>
+      <h2>${score>=4?`Viajante Mestre${hiName()}!`:`Bom treino no tempo${hiName()}!`}</h2>
       <p>Acertaste <b>${score} de ${total}</b> ordens cronológicas.</p>
       <p class="coinline">${coinSvg(30)}<b>+${won}</b> moedas</p>
       <div class="row" style="width:100%">
@@ -2553,7 +2559,7 @@ function mapQuizGame(back=home){
     <div class="card result pop">
       ${pip(score>=3?'happy':'hi',110)}
       <p class="sub">Desafio do Mapa</p>
-      <h2>${score>=4?'Cartógrafo de ouro!':'Boa viagem por Portugal!'}</h2>
+      <h2>${score>=4?`Cartógrafo de ouro${hiName()}!`:`Boa viagem por Portugal${hiName()}!`}</h2>
       <p>Acertaste <b>${score} de ${list.length}</b> lugares no mapa.</p>
       <p class="coinline">${coinSvg(30)}<b>+${won}</b> moedas</p>
       <div class="row" style="width:100%">
@@ -2918,6 +2924,10 @@ let coins=store.get('coins',0);
 let pipBoy=store.get('pipboy',null);
 const PG={get a(){return pipBoy?'o':'a'},get A(){return pipBoy?'O':'A'},get da(){return pipBoy?'do':'da'},get n(){return pipBoy?'Luso':'Lusa'}};
 const setPipBoy=b=>{pipBoy=b;store.set('pipboy',b)};
+let studentName=store.get('studentname','');
+const cleanName=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,24);
+const setStudentName=s=>{studentName=cleanName(s);store.set('studentname',studentName)};
+const hiName=()=>studentName?`, ${esc(studentName)}`:'';
 const saveWR=()=>store.set('wardrobe',WR);
 let extraFx=store.get('extrafx',true);
 function applyFx(on){extraFx=on;store.set('extrafx',on);document.documentElement.setAttribute('data-fx',on?'on':'off')}
@@ -3109,6 +3119,7 @@ function confetti(){
 }
 
 const PRAISE=['Muito bem!','Excelente!','Acertaste!','Fantástico!','Espetacular!','Boa!'];
+const praiseMsg=()=>{const p=pick(PRAISE);return studentName&&Math.random()<.38?p.replace(/!$/,`, ${esc(studentName)}!`):p};
 const AGAIN=['Quase! Tenta outra vez.','Não faz mal. Tenta de novo.','Pensa mais um bocadinho. Tu consegues!'];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const unitStars=u=>u.sections.reduce((a,s)=>a+(starsSaved[u.id+':'+s.id]||0),0)+(starsSaved[u.id+':mix']||0);
@@ -3211,7 +3222,7 @@ function home(){
       <div class="head" style="flex:1;min-width:0">
         <div class="graderow"><span class="grade">6.º Ano · HGP</span><span class="rankpill">${rk.ic} ${rk.name}</span></div>
         <h1 class="apptitle">Viagem por <span class="pipname">Portugal</span></h1>
-        <p class="sub" style="color:var(--hero-sub)">Olá! Sou ${PG.a} <b>${PG.n}</b>. Escolhe uma época ou explora o mapa!</p>
+        <p class="sub" id="herogreet" style="color:var(--hero-sub)">Olá${hiName()}! Sou ${PG.a} <b>${PG.n}</b>. Escolhe uma época ou explora o mapa!</p>
       </div>
       ${pip('hi',76,WR.wear)}
     </div>
@@ -3267,6 +3278,11 @@ function home(){
       <label class="toggle"><input type="checkbox" id="apt" ${alwaysPt?'checked':''}> Dicas sempre abertas</label>
       <label class="toggle"><input type="checkbox" id="afx" ${extraFx?'checked':''}> ✨ Animações e efeitos 3D</label>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px">
+        <label for="sname" class="sub" style="margin:0;font-weight:600">👤 O teu nome:</label>
+        <input type="text" id="sname" maxlength="24" autocomplete="given-name" placeholder="Escreve o teu nome" value="${esc(studentName)}" style="flex:1;min-width:150px;max-width:100%;padding:7px 11px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:.92rem;font-weight:600">
+        <button type="button" class="helpbtn" id="ssave" style="padding:6px 12px;font-size:.86rem">Guardar</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px">
         <label for="vsel" class="sub" style="margin:0;font-weight:600">🎙️ Voz:</label>
         <select id="vsel" style="flex:1;min-width:170px;max-width:100%;padding:7px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:.9rem">
           <option value="">✨ Voz Neural Estúdio (${pipBoy?'Luso · Duarte':'Lusa · Raquel'})</option>
@@ -3296,6 +3312,9 @@ function home(){
   $('#ard').onchange=e=>{autoRead=e.target.checked;store.set('autoread',autoRead)};
   $('#apt').onchange=e=>{alwaysPt=e.target.checked;store.set('alwayspt',alwaysPt)};
   $('#afx').onchange=e=>{applyFx(e.target.checked)};
+  const saveNameOpt=()=>{setStudentName($('#sname').value);const g=$('#herogreet');if(g)g.innerHTML=`Olá${hiName()}! Sou ${PG.a} <b>${PG.n}</b>. Escolhe uma época ou explora o mapa!`;toast(studentName?`<span>Olá, <b>${esc(studentName)}</b>! Nome guardado.</span>`:'<span>Nome apagado.</span>')};
+  $('#ssave').onclick=saveNameOpt;
+  $('#sname').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();saveNameOpt()}};
   $('#vsel').onchange=e=>{customVoice=e.target.value;store.set('voiceuri',customVoice)};
   $('#vtest').onclick=()=>speak(`Olá! Eu sou ${PG.a} ${PG.n}. Vamos viajar por Portugal!`);
   $('#retut').onclick=()=>showTutorial(true);
@@ -3451,7 +3470,7 @@ function lessonIntro(L){
       app.querySelectorAll('.lopt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
         if(k===c.a){chime(true);b.classList.add('right');app.querySelectorAll('.lopt').forEach(x=>x.disabled=true);
           speak(plain(c.en));
-          $('#lfb').innerHTML=`<div class="fb good pop">${pip('happy',56)}<div><strong>${pick(PRAISE)}</strong><span class="exen">${c.en}</span><span class="expt">${c.ept}</span></div></div><button class="big" id="go" style="margin-top:14px">Começar perguntas</button>`;
+          $('#lfb').innerHTML=`<div class="fb good pop">${pip('happy',56)}<div><strong>${praiseMsg()}</strong><span class="exen">${c.en}</span><span class="expt">${c.ept}</span></div></div><button class="big" id="go" style="margin-top:14px">Começar perguntas</button>`;
           $('#go').onclick=()=>{stopSpeak();quizStart()};$('#go').scrollIntoView({behavior:'smooth',block:'nearest'});
         }else{chime(false);b.classList.add('wrong');b.disabled=true;
           $('#lfb').innerHTML=`<div class="fb again pop">${pip('think',56)}<div><strong>${pick(AGAIN)}</strong></div></div>`}})}
@@ -3606,7 +3625,7 @@ function finish(q,ok,extraNote=''){
   const st=q.from&&q.from.story?q.from:null;
   const clueIdx=!ok&&st?findStoryClue(st,q):-1;
   $('#fb').innerHTML=ok
-   ?`<div class="fb good pop">${pip('happy',56)}<div><strong>${pick(PRAISE)}</strong>${extraNote?`<span>${extraNote}</span>`:''}${exHtml(q)}${chMsg}</div></div><div class="stickynext"><button class="big" id="nx">${last?'Ver resultado':'Próxima →'}</button></div>`
+   ?`<div class="fb good pop">${pip('happy',56)}<div><strong>${praiseMsg()}</strong>${extraNote?`<span>${extraNote}</span>`:''}${exHtml(q)}${chMsg}</div></div><div class="stickynext"><button class="big" id="nx">${last?'Ver resultado':'Próxima →'}</button></div>`
    :`<div class="fb again pop">${pip('think',56)}<div><strong>A resposta certa é:</strong>${exHtml(q)}${clueIdx>=0?`<button type="button" class="helpbtn" id="showclue" style="align-self:flex-start;margin-top:4px">${pic('book',18)} Ver a frase no texto</button>`:''}${S.mode==='pip'?chMsg:'<span>Vamos treinar esta outra vez no fim.</span>'}</div></div><div class="stickynext"><button class="big" id="nx">${last?'Ver resultado':'Próxima →'}</button></div>`;
   if(clueIdx>=0){
     const btn=$('#showclue');
@@ -3688,7 +3707,7 @@ function bonusPrompt(bq){
   <div class="card result bonuscard pop">
     <span class="bonusbadge">🔥 BOA SÉRIE · DESAFIO EXTRA</span>
     ${pip('happy',106)}
-    <h2>Pergunta Bónus desbloqueada!</h2>
+    <h2>Pergunta Bónus desbloqueada${hiName()}!</h2>
     <p>Estás numa ótima série! Queres tentar uma pergunta mais difícil para ganhar <b>+5 moedas extra</b>?</p>
     <p class="sub">Sem pressão: mesmo que erres, não perdes nenhuma estrela.</p>
     <div class="row" style="width:100%">
@@ -3772,7 +3791,7 @@ function result(){
     ${pip(st>=2||retryWin?'happy':'hi',110)}
     <p class="sub">${S.unit.title} · ${S.sec.en}</p>
     ${stars(st)}
-    <h2>${retryWin?'Grande recuperação!':st===3?'Fantástico!':st===2?'Muito bem!':'Bom trabalho!'}</h2>
+    <h2>${retryWin?`Grande recuperação${hiName()}!`:st===3?`Fantástico${hiName()}!`:st===2?`Muito bem${hiName()}!`:`Bom trabalho${hiName()}!`}</h2>
     <div class="rsum">
       <p class="rscore">${missed.length?`Acertaste <b>${S.firsts} de ${n}</b> à primeira.`:'Acertaste <b>tudo</b> à primeira!'}</p>
       ${retryWin?`<p class="rtip">Excelente persistência! Não desististe e conseguiste!</p>`:missed.length?`<p class="rtip">${missed.length===1?'Treina a que custou mais.':'Treina as que custaram mais.'}<br>Assim aprendes de vez!</p>`:''}
@@ -3802,7 +3821,7 @@ function pipResult(){
   <div class="card result pop">
     ${pip(S.mastered?'happy':'hi',110)}
     <p class="sub">Desafios ${PG.da} ${PG.n}</p>
-    <h2>${S.mastered?'Muito bem!':'Bom treino!'}</h2>${S.mastered?`<p style="margin:0">Dominaste ${S.mastered} ${S.mastered===1?'desafio':'desafios'}.</p>`:''}
+    <h2>${S.mastered?`Muito bem${hiName()}!`:`Bom treino${hiName()}!`}</h2>${S.mastered?`<p style="margin:0">Dominaste ${S.mastered} ${S.mastered===1?'desafio':'desafios'}.</p>`:''}
     <p>Acertaste <b>${S.firsts} de ${n}</b> à primeira.</p>
     <p>${left?`Faltam <b>${left}</b> ${left===1?'desafio':'desafios'}. Cada um sai quando acertares duas vezes seguidas.`:'Não há mais desafios. Dominaste todos!'}</p>
     <div class="row" style="width:100%">
@@ -4416,7 +4435,7 @@ function writeTask(){
     if(st)saveStars(S.unit.id+':'+s.id,st);
     if(okN===res.length&&!awarded){awarded=true;chime(true)}
     const allOk=okN===res.length;if(allOk===update.last)return;update.last=allOk;
-    $('#done').innerHTML=allOk?`<div class="fb good pop">${pip('happy',56)}<div><strong>Excelente texto!</strong><span>Carrega no botão para ouvir o que escreveste.</span><button class="helpbtn" id="rd" style="align-self:flex-start">${SPK} Ouvir o meu texto</button></div></div>`:'';
+    $('#done').innerHTML=allOk?`<div class="fb good pop">${pip('happy',56)}<div><strong>Excelente texto${hiName()}!</strong><span>Carrega no botão para ouvir o que escreveste.</span><button class="helpbtn" id="rd" style="align-self:flex-start">${SPK} Ouvir o meu texto</button></div></div>`:'';
     const rd=$('#rd');if(rd)rd.onclick=()=>speak(ta.value);
   }
   const saveTxt=()=>{
@@ -4430,7 +4449,7 @@ function writeTask(){
       const w=writeWin(wk),game=(w.first||typedFlag)&&!gameUsedToday(gk)?pickGame():null,nx=nextPrize();
       $('#done').innerHTML=`<div class="wprize win pop">
         <p class="label" style="margin:0;color:var(--ball)">Prémio de escrita</p>
-        <h2 style="margin:0">Excelente texto!</h2>
+        <h2 style="margin:0">Excelente texto${hiName()}!</h2>
         ${w.won.map(i=>`<p class="sub" style="margin:0">${i.kind==='r'?'Novo prémio para o quarto!':'Nova roupa especial!'}</p>
           <div class="wprev">${i.kind==='r'?`<svg viewBox="0 0 64 64" width="110" height="110" aria-hidden="true">${rart(i.art)}</svg>`:pip('happy',120,{...WR.wear,[i.slot]:i.id})}</div>
           <p class="pair"><b>${i.en}</b><span>${i.pt}</span></p>`).join('')}
@@ -4490,7 +4509,7 @@ function parentGate(){
 }
 
 function reportText(){
-  const L=['Viagem por Portugal (HGP 6.º Ano): relatório','Gerado em '+fmtDate(Date.now()),''];
+  const L=['Viagem por Portugal (HGP 6.º Ano): relatório'+(studentName?' — '+studentName:''),'Gerado em '+fmtDate(Date.now()),''];
   const quiz=history.filter(h=>h.kind==='quiz'),write=history.filter(h=>h.kind==='write');
   const tot=quiz.reduce((a,h)=>a+h.n,0),fir=quiz.reduce((a,h)=>a+h.firsts,0);
   L.push(`Sessões de perguntas: ${quiz.length} · Certas à primeira: ${fir}/${tot}${tot?' ('+Math.round(fir/tot*100)+'%)':''}`,`Textos escritos: ${write.length}`,'');
@@ -4515,7 +4534,7 @@ function parentArea(){
   const hard=hardest(12);
   app.innerHTML=`
   <button class="back" id="bk" style="align-self:flex-start">← Sair da área dos pais</button>
-  <header class="head"><p class="sub">Só para os pais</p><h1>Progresso em HGP</h1></header>
+  <header class="head"><p class="sub">Só para os pais</p><h1>Progresso em HGP${studentName?` · ${esc(studentName)}`:''}</h1></header>
   <div class="tiles3">
     <div class="stat"><b>${quiz.length}</b><span>sessões de perguntas</span></div>
     <div class="stat"><b>${tot?Math.round(fir/tot*100)+'%':'—'}</b><span>certas à primeira</span></div>
@@ -4574,7 +4593,7 @@ function showTutorial(){
   if(!app.querySelector('.hero.explorer'))home();
   const existing=$('#tourroot');if(existing)existing.remove();
   const steps=[
-    {sel:'.hero.explorer', pad:10, t:`Olá! Eu sou ${PG.a} ${PG.n}! 🦊`, d:'Sou a tua raposa exploradora na Viagem por Portugal! Vou mostrar-te rapidamente onde está tudo e como jogar — sempre sem pressas e sem temporizador.'},
+    {sel:'.hero.explorer', pad:10, askName:true, t:`Olá! Eu sou ${PG.a} ${PG.n}! 🦊`, d:'Sou a tua raposa exploradora na Viagem por Portugal! Vou mostrar-te rapidamente onde está tudo e como jogar — sempre sem pressas e sem temporizador.'},
     {sel:'.hchips', pad:10, t:'A tua barra de progresso', d:'Aqui em cima vês os teus dias seguidos, as tuas moedas, as medalhas e o botão para mudar entre modo claro e escuro!'},
     {sel:'.factbar', pad:10, t:'Curiosidade do dia', d:'Aqui descobres factos divertidos do manual de HGP. Toca no altifalante para ouvir ou em ↻ para ver outra curiosidade!'},
     {sel:'.expduo', pad:10, t:'Linha do Tempo e Mapa de Portugal', d:'Explora datas de 1706 a 2002 na Linha do Tempo e lugares no Mapa de Portugal! Cada um tem um mini-jogo de +3 moedas.'},
@@ -4610,7 +4629,18 @@ function showTutorial(){
     };
     rafId=requestAnimationFrame(tick);
   };
+  const saveTourName=()=>{
+    const inp=$('#tname');
+    if(inp){
+      setStudentName(inp.value);
+      const g=$('#herogreet');
+      if(g)g.innerHTML=`Olá${hiName()}! Sou ${PG.a} <b>${PG.n}</b>. Escolhe uma época ou explora o mapa!`;
+      const sn=$('#sname');
+      if(sn)sn.value=studentName;
+    }
+  };
   const cleanup=()=>{
+    saveTourName();
     stopSpeak();
     cancelAnimationFrame(rafId);
     window.removeEventListener('scroll',placeRing,true);
@@ -4639,17 +4669,21 @@ function showTutorial(){
         ${pip('happy',64,WR.wear)}
         <div style="flex:1;min-width:0">
           <div class="qrow" style="gap:8px;align-items:center"><b style="font-family:var(--display);font-size:1.15rem;flex:1">${st.t}</b><button type="button" class="say" id="tsp" aria-label="Ouvir" style="width:40px;height:40px">${SPK}</button></div>
-          <p style="font-size:.94rem;line-height:1.45;margin-top:4px">${st.d}</p>
+          <p style="font-size:.94rem;line-height:1.45;margin-top:4px">${i===1&&studentName?`<b>Prazer em conhecer-te, ${esc(studentName)}!</b> `:''}${st.d}</p>
+          ${st.askName?`<div class="tour-name"><label for="tname">E tu, como te chamas?</label><input type="text" id="tname" maxlength="24" autocomplete="given-name" placeholder="Escreve o teu nome (opcional)" value="${esc(studentName)}"></div>`:''}
         </div>
       </div>
       <div class="tour-nav">
         ${i?'<button type="button" class="big alt" id="tpv" style="padding:10px 16px;font-size:.95rem">← Anterior</button>':''}
-        <button type="button" class="big" id="tnx" style="padding:10px 18px;font-size:.95rem">${last?'🚀 Vamos jogar!':'Seguinte →'}</button>
+        <button type="button" class="big" id="tnx" style="padding:10px 18px;font-size:.95rem">${last?`🚀 Vamos jogar${hiName()}!`:'Seguinte →'}</button>
       </div>`;
     $('#tskip').onclick=cleanup;
     $('#tsp').onclick=()=>speak(st.t.replace(/🦊/g,'')+'. '+st.d);
-    const pv=$('#tpv');if(pv)pv.onclick=()=>{i--;show()};
-    $('#tnx').onclick=()=>{if(!last){i++;show()}else{chime(true);cleanup()}};
+    const pv=$('#tpv');if(pv)pv.onclick=()=>{saveTourName();i--;show()};
+    const goNext=()=>{saveTourName();if(!last){i++;show()}else{chime(true);cleanup()}};
+    $('#tnx').onclick=goNext;
+    const tn=$('#tname');
+    if(tn){tn.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();goNext()}}}
     if(litEl){
       const r=litEl.getBoundingClientRect();
       const bubH=bub.offsetHeight||210;
