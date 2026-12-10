@@ -1,5 +1,5 @@
 // Offline cache. Change VERSION whenever index.html changes so tablets pick up the update.
-const VERSION = 'hgp6-v18';
+const VERSION = 'hgp6-v19';
 const AUDIO_CACHE = 'hgp6-audio-v1';
 const FILES = [
   './',
@@ -9,6 +9,7 @@ const FILES = [
   './fonts/baloo2-latin-ext.woff2',
   './fonts/lexend-latin.woff2',
   './fonts/lexend-latin-ext.woff2',
+  './icons/lusa.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',

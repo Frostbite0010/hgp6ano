@@ -1,14 +1,14 @@
 {
-  "name": "Viagem por Portugal — HGP 6.º Ano",
-  "short_name": "HGP 6.º Ano",
+  "name": "6º Ano - HGP",
+  "short_name": "6º Ano - HGP",
   "description": "Jogo de estudo offline de História e Geografia de Portugal para o 6.º Ano",
   "lang": "pt-PT",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f6f1e7",
-  "theme_color": "#1f4e79",
+  "background_color": "#f4f7fb",
+  "theme_color": "#58cc02",
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
